@@ -1,2 +1,184 @@
-# Kysymys-peli
-vastaa kysymyksiin niin tulet viisaaksi. peli tulee päivittymään!!
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oma kysymyspeli</title>
+<style>
+body {
+  background: #17172b;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+.box {
+  max-width: 500px;
+  margin: 60px auto;
+  background: #292943;
+  padding: 30px;
+  border-radius: 20px;
+}
+h1 { color: #a78bfa; }
+input {
+  padding: 15px;
+  width: 85%;
+  border-radius: 10px;
+  border: none;
+  font-size: 18px;
+}
+button {
+  background: #7653cf;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 8px;
+  width: 90%;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; }
+#light {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: gray;
+  margin: 20px auto;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="box" id="start">
+  <h1>🎮 OMA TIETOVISA</h1>
+  <p>Kirjoita pelille nimi!</p>
+  <input id="gameName" placeholder="Pelin nimi">
+  <br><br>
+  <p>Kirjoita pelaajan nimi!</p>
+  <input id="playerName" placeholder="Pelaajan nimi">
+  <br><br>
+  <button onclick="startGame()">ALOITA PELI 🚀</button>
+</div>
+
+<div class="box hidden" id="game">
+  <h1 id="title"></h1>
+  <p id="player"></p>
+  <p id="progress"></p>
+  <div id="light"></div>
+  <h2 id="question"></h2>
+  <div id="answers"></div>
+  <p id="message">Valitse vastaus!</p>
+  <button id="next" class="hidden" onclick="nextQuestion()">
+    SEURAAVA ➜
+  </button>
+</div>
+
+<script>
+const questions = [
+ {q:"Mikä on Suomen pääkaupunki?",a:["Turku","Helsinki","Oulu"],c:1},
+ {q:"Kuinka monta jalkaa hämähäkillä on?",a:["6","8","10"],c:1},
+ {q:"Mikä on punainen planeetta?",a:["Mars","Venus","Maa"],c:0},
+ {q:"Mikä on 12 x 5?",a:["50","60","70"],c:1},
+ {q:"Mikä on maailman suurin nisäkäs?",a:["Elefantti","Sinivalas","Kirahvi"],c:1},
+ {q:"Mitä H2O tarkoittaa?",a:["Vesi","Happi","Suola"],c:0},
+ {q:"Missä Eiffel-torni sijaitsee?",a:["Italiassa","Ranskassa","Saksassa"],c:1},
+ {q:"Kuinka monta minuuttia tunnissa on?",a:["30","60","100"],c:1},
+ {q:"Mikä eläin on nisäkäs?",a:["Hai","Delfiini","Taimen"],c:1},
+ {q:"Mikä on Japanin pääkaupunki?",a:["Soul","Tokio","Peking"],c:1},
+ {q:"Mikä on 100 jaettuna 4:llä?",a:["20","25","40"],c:1},
+ {q:"Minkä värin sininen ja keltainen muodostavat?",a:["Vihreä","Punainen","Violetti"],c:0},
+ {q:"Kuinka monta päivää viikossa on?",a:["5","6","7"],c:2},
+ {q:"Mikä on aurinkokunnan suurin planeetta?",a:["Maa","Jupiter","Mars"],c:1},
+ {q:"Mikä on Suomen kansalliseläin?",a:["Karhu","Susi","Kettu"],c:0}
+];
+
+let current = 0;
+let locked = false;
+let playerName = "";
+
+function startGame() {
+  const name = document.getElementById("gameName").value.trim();
+  playerName = document.getElementById("playerName").value.trim();
+
+  if (!name || !playerName) {
+    alert("Kirjoita pelin nimi ja pelaajan nimi!");
+    return;
+  }
+
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  document.getElementById("title").textContent = "🎮 " + name;
+  document.getElementById("player").textContent =
+    "Pelaaja: " + playerName;
+
+  showQuestion();
+}
+
+function showQuestion() {
+  locked = false;
+  const q = questions[current];
+
+  document.getElementById("progress").textContent =
+    `Kysymys ${current+1} / ${questions.length}`;
+
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("message").textContent = "Valitse vastaus!";
+  document.getElementById("light").style.background = "gray";
+  document.getElementById("next").classList.add("hidden");
+
+  const area = document.getElementById("answers");
+  area.innerHTML = "";
+
+  q.a.forEach((answer,index) => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.onclick = () => checkAnswer(index,btn);
+    area.appendChild(btn);
+  });
+}
+
+function checkAnswer(index,btn) {
+  if (locked) return;
+
+  const light = document.getElementById("light");
+
+  if (index === questions[current].c) {
+    locked = true;
+    light.style.background = "#22c55e";
+    light.style.boxShadow = "0 0 25px #22c55e";
+    btn.style.background = "#16a34a";
+    document.getElementById("message").textContent =
+      "✅ OIKEIN! Hienosti tehty!";
+    document.getElementById("next").classList.remove("hidden");
+  } else {
+    light.style.background = "#ef4444";
+    light.style.boxShadow = "0 0 25px #ef4444";
+    btn.style.background = "#dc2626";
+    btn.disabled = true;
+    document.getElementById("message").textContent =
+      "❌ VÄÄRIN! Kokeile uudelleen!";
+  }
+}
+
+function nextQuestion() {
+  current++;
+
+  if (current >= questions.length) {
+    document.getElementById("game").innerHTML = `
+      <h1>🏆 ONNEKSI OLKOON!</h1>
+      <h2>${playerName}!</h2>
+      <p>Suoritit kaikki 15 kysymystä!</p>
+      <button onclick="location.reload()">PELAA UUDELLEEN</button>
+    `;
+  } else {
+    showQuestion();
+  }
+}
+</script>
+
+</body>
+</html>
+
