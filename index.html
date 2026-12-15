@@ -3,523 +3,342 @@
 <html lang="fi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tietovisa 2.0</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tietovisa V3.0</title>
 <style>
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
-  padding: 18px;
+  padding: 20px;
   min-height: 100vh;
-  background: linear-gradient(135deg,#101326,#282044);
-  color: white;
   font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #102d54, #1765a5);
+  color: white;
   text-align: center;
 }
-
-.box {
-  max-width: 550px;
-  margin: 35px auto;
-  background: #292943;
+.container {
+  max-width: 650px;
+  margin: 30px auto;
   padding: 25px;
-  border-radius: 22px;
-  box-shadow: 0 10px 35px #0006;
+  background: rgba(0,0,0,.28);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #0005;
 }
-
-h1 { color: #c4a5ff; }
-
+h1 { margin-top: 5px; }
 input {
-  width: 95%;
-  padding: 15px;
-  margin: 9px;
-  border: none;
-  border-radius: 11px;
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 0;
+  border-radius: 10px;
   font-size: 17px;
 }
-
 button {
   width: 100%;
-  padding: 16px;
-  margin: 8px 0;
-  border: none;
-  border-radius: 12px;
-  background: #7653cf;
-  color: white;
-  font-size: 17px;
-  cursor: pointer;
-}
-
-button:hover { filter: brightness(1.2); }
-button:disabled { cursor: not-allowed; }
-
-.category {
-  background: #41416b;
-  min-height: 75px;
-}
-
-.christmas { background: #176044; }
-.school { background: #454552; }
-
-.hidden { display: none !important; }
-
-.timer {
-  margin-top: 25px;
-  padding: 20px;
-  background: #17172b;
-  border: 2px solid #a78bfa;
-  border-radius: 16px;
-}
-
-.time-grid {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 7px;
-}
-
-.time-unit {
-  background: #343453;
+  padding: 14px;
+  margin: 7px 0;
+  border: 0;
   border-radius: 10px;
-  padding: 12px 3px;
-}
-
-.time-number {
-  display: block;
-  font-size: 24px;
-  color: #fbbf24;
+  font-size: 17px;
   font-weight: bold;
+  cursor: pointer;
+  background: #ffda44;
+  color: #17243b;
 }
-
-.time-label {
-  font-size: 10px;
+button:hover { filter: brightness(1.08); }
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
 }
-
-#light {
-  width: 40px;
-  height: 40px;
-  background: gray;
-  border-radius: 50%;
-  margin: 20px auto;
+.hidden { display: none; }
+.category { background: white; color: #17365d; }
+.coming { background: #777; color: white; }
+.sweden {
+  background: #ffda44;
+  color: #174b91;
+  border: 3px solid #174b91;
 }
-
-#message {
+#answerArea {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+}
+.answer {
+  background: white;
+  color: #17365d;
+}
+#feedback {
+  min-height: 35px;
+  font-size: 21px;
   font-weight: bold;
+  margin: 15px 0;
+}
+#timer {
   font-size: 19px;
-  min-height: 25px;
+  font-weight: bold;
+  color: #ffdf57;
+  margin: 18px 0;
 }
-
-.small {
-  font-size: 13px;
-  color: #c5c5dc;
-}
-
+#progress { opacity: .85; }
+.flag { font-size: 55px; }
 </style>
 </head>
-
 <body>
 
-<!-- ALOITUS -->
-
-<div class="box" id="start">
-  <h1>🎮 TIETOVISA 2.0</h1>
+<div class="container" id="startScreen">
+  <h1>🎮 TIETOVISA V3.0</h1>
   <p>Tervetuloa pelaamaan!</p>
-
   <input id="gameName" placeholder="Kirjoita pelin nimi">
   <input id="playerName" placeholder="Kirjoita pelaajan nimi">
-
-  <button onclick="openMenu()">ALOITA PELI 🚀</button>
-
-  <p class="small">Versio 2.0</p>
+  <button onclick="startGame()">ALOITA PELI</button>
 </div>
 
-<!-- VALIKKO -->
-
-<div class="box hidden" id="menu">
-
-  <h1 id="gameTitle">🎮 TIETOVISA</h1>
+<div class="container hidden" id="menu">
+  <h1 id="gameTitle">TIETOVISA</h1>
   <p id="welcome"></p>
+  <div id="timer"></div>
 
-  <h2>📚 KYSYMYSVALIKKO</h2>
+  <h2>Valitse kysymyskategoria</h2>
 
-  <button class="category" onclick="startGame('basic')">
-    🧠 PERUSKYSYMYKSET
-    <br><small>19 kysymystä</small>
+  <button class="category" onclick="chooseCategory('general')">
+    🌍 Peruskysymykset
   </button>
 
-  <button class="category christmas" onclick="startGame('christmas')">
-    🎄 JOULUKYSYMYKSET
-    <br><small>7 kysymystä</small>
+  <button class="category" onclick="chooseCategory('christmas')">
+    🎄 Joulukysymykset
   </button>
 
-  <button class="category school" disabled>
-    🏫 KOULUUN LIITTYVÄT KYSYMYKSET
-    <br><small>🔒 TULOSSA PIAN</small>
+  <button class="sweden" onclick="chooseCategory('sweden')">
+    <span class="flag">🇸🇪</span><br>
+    RUOTSIN VÄRIT – 20 KYSYMYSTÄ
   </button>
 
-  <!-- AJASTIN -->
-
-  <div class="timer">
-    <h2>⏰ LÄHTÖLASKENTA</h2>
-    <p>Keskiviikko 16.12.2026 klo 17.50</p>
-
-    <div class="time-grid">
-      <div class="time-unit">
-        <span class="time-number" id="days">00</span>
-        <span class="time-label">PÄIVÄÄ</span>
-      </div>
-
-      <div class="time-unit">
-        <span class="time-number" id="hours">00</span>
-        <span class="time-label">TUNTIA</span>
-      </div>
-
-      <div class="time-unit">
-        <span class="time-number" id="minutes">00</span>
-        <span class="time-label">MIN</span>
-      </div>
-
-      <div class="time-unit">
-        <span class="time-number" id="seconds">00</span>
-        <span class="time-label">SEK</span>
-      </div>
-    </div>
-
-    <p id="timerMessage" class="small">
-      Uutta sisältöä tulossa! 🎉
-    </p>
-  </div>
-
-  <p class="small">TIETOVISA 2.0 © 2026</p>
-
+  <button class="coming" disabled>
+    🏫 Kouluun liittyvät kysymykset – TULOSSA PIAN
+  </button>
 </div>
 
-<!-- PELI -->
-
-<div class="box hidden" id="game">
-
-  <h1 id="title"></h1>
-  <p id="player"></p>
+<div class="container hidden" id="game">
+  <h1 id="categoryTitle"></h1>
   <p id="progress"></p>
-
-  <div id="light"></div>
-
   <h2 id="question"></h2>
-
-  <div id="answers"></div>
-
-  <p id="message">Valitse oikea vastaus!</p>
-
-  <button id="next" class="hidden" onclick="nextQuestion()">
-    SEURAAVA ➜
+  <div id="answerArea"></div>
+  <div id="feedback"></div>
+  <button id="nextButton" class="hidden" onclick="nextQuestion()">
+    SEURAAVA KYSYMYS ➜
   </button>
+  <button onclick="backMenu()">TAKAISIN VALIKKOON</button>
+</div>
 
-  <button onclick="backMenu()">
-    TAKAISIN VALIKKOON
-  </button>
-
+<div class="container hidden" id="finished">
+  <h1>🏆 Peli päättyi!</h1>
+  <h2 id="result"></h2>
+  <p id="score"></p>
+  <button onclick="backMenu()">TAKAISIN VALIKKOON</button>
 </div>
 
 <script>
-
-// ========================
-// PERUSKYSYMYKSET 19 KPL
-// ========================
-
-const basic = [
-
-{q:"Mikä on Suomen pääkaupunki?",a:["Turku","Helsinki","Oulu"],c:1},
-
-{q:"Kuinka monta jalkaa hämähäkillä on?",a:["6","8","10"],c:1},
-
-{q:"Mikä on punainen planeetta?",a:["Mars","Venus","Maa"],c:0},
-
-{q:"Mikä on 12 x 5?",a:["50","60","70"],c:1},
-
-{q:"Mikä on maailman suurin nisäkäs?",a:["Elefantti","Sinivalas","Kirahvi"],c:1},
-
-{q:"Mitä H2O tarkoittaa?",a:["Vesi","Happi","Suola"],c:0},
-
-{q:"Missä Eiffel-torni sijaitsee?",a:["Italiassa","Ranskassa","Saksassa"],c:1},
-
-{q:"Kuinka monta minuuttia tunnissa on?",a:["30","60","100"],c:1},
-
-{q:"Mikä eläin on nisäkäs?",a:["Hai","Delfiini","Taimen"],c:1},
-
-{q:"Mikä on Japanin pääkaupunki?",a:["Soul","Tokio","Peking"],c:1},
-
-{q:"Mikä on 100 jaettuna 4:llä?",a:["20","25","40"],c:1},
-
-{q:"Minkä värin sininen ja keltainen muodostavat?",a:["Vihreä","Punainen","Violetti"],c:0},
-
-{q:"Kuinka monta päivää viikossa on?",a:["5","6","7"],c:2},
-
-{q:"Mikä on solsystemin suurin planeetta?",a:["Maa","Jupiter","Mars"],c:1},
-
-{q:"Mikä on Suomen kansalliseläin?",a:["Karhu","Susi","Kettu"],c:0},
-
-{q:"Kuinka monta kuukautta vuodessa on?",a:["10","12","14"],c:1},
-
-{q:"Mikä on maailman korkein vuori?",a:["Mount Everest","Kilimanjaro","Mont Blanc"],c:0},
-
-{q:"Mikä on 9 x 9?",a:["72","81","99"],c:1},
-
-{q:"Mikä on Ruotsin pääkaupunki?",a:["Oslo","Kööpenhamina","Tukholma"],c:2}
-
+const generalQuestions = [
+ ["Mikä on Suomen pääkaupunki?",["Helsinki","Turku","Tampere","Oulu"],0],
+ ["Kuinka monta jalkaa hämähäkillä on?",["6","8","10","4"],1],
+ ["Mikä planeetta tunnetaan punaisena planeettana?",["Venus","Mars","Jupiter","Saturnus"],1],
+ ["Paljonko on 12 × 5?",["50","55","60","65"],2],
+ ["Mikä on maailman suurin nisäkäs?",["Norsu","Sinivalas","Kirahvi","Hai"],1],
+ ["Mitä H2O tarkoittaa?",["Suola","Vesi","Happi","Sokeri"],1],
+ ["Missä maassa Eiffel-torni sijaitsee?",["Italia","Ranska","Saksa","Espanja"],1],
+ ["Kuinka monta minuuttia tunnissa on?",["30","45","60","100"],2],
+ ["Mikä seuraavista on nisäkäs?",["Delfiini","Hai","Krokotiili","Taimen"],0],
+ ["Mikä on Japanin pääkaupunki?",["Osaka","Kioto","Tokio","Hiroshima"],2],
+ ["Paljonko on 100 ÷ 4?",["20","25","30","40"],1],
+ ["Mitä syntyy, kun sininen ja keltainen sekoitetaan?",["Punainen","Vihreä","Oranssi","Violetti"],1],
+ ["Kuinka monta päivää viikossa on?",["5","6","7","8"],2],
+ ["Mikä on aurinkokunnan suurin planeetta?",["Maa","Mars","Jupiter","Venus"],2],
+ ["Mikä on Suomen kansalliseläin?",["Susi","Karhu","Kettu","Hirvi"],1],
+ ["Kuinka monta kuukautta vuodessa on?",["10","11","12","13"],2],
+ ["Mikä on maailman korkein vuori?",["Kilimanjaro","Mount Everest","Mont Blanc","K2"],1],
+ ["Paljonko on 9 × 9?",["72","81","90","99"],1],
+ ["Mikä on Ruotsin pääkaupunki?",["Oslo","Tukholma","Kööpenhamina","Helsinki"],1]
 ];
 
-// ========================
-// JOULUKYSYMYKSET 7 KPL
-// ========================
-
-const christmas = [
-
-{q:"Milloin Suomessa vietetään jouluaattoa?",a:["23.12.","24.12.","25.12."],c:1},
-
-{q:"Mikä eläin vetää joulupukin rekeä?",a:["Hevonen","Poro","Koira"],c:1},
-
-{q:"Mitä joulukuuseen yleensä ripustetaan?",a:["Koristeita","Kenkiä","Kirjoja"],c:0},
-
-{q:"Mikä on perinteinen jouluruoka?",a:["Pizza","Joulukinkku","Hampurilainen"],c:1},
-
-{q:"Minkä värinen joulupukin asu usein on?",a:["Punainen","Sininen","Musta"],c:0},
-
-{q:"Mikä joulukukka on usein punainen?",a:["Ruusu","Joulutähti","Tulppaani"],c:1},
-
-{q:"Mitä joulupukki usein sanoo?",a:["Hei hei","Ho ho hoo!","Hyvää kesää!"],c:1}
-
+const christmasQuestions = [
+ ["Milloin Suomessa vietetään jouluaattoa?",["23.12.","24.12.","25.12.","26.12."],1],
+ ["Mikä eläin vetää joulupukin rekeä?",["Hevonen","Poro","Koira","Hirvi"],1],
+ ["Mitä joulukuuseen yleensä ripustetaan?",["Koristeita","Koulukirjoja","Kenkiä","Lautasia"],0],
+ ["Mikä on perinteinen suomalainen jouluruoka?",["Joulukinkku","Pizza","Sushi","Taco"],0],
+ ["Minkä värinen joulupukin asu yleensä on?",["Sininen","Vihreä","Punainen","Keltainen"],2],
+ ["Mikä punainen kukka liittyy jouluun?",["Tulppaani","Joulutähti","Auringonkukka","Orkidea"],1],
+ ["Mitä joulupukki usein sanoo?",["Ho ho hoo!","Hei hei!","Hyvää huomenta!","Näkemiin!"],0]
 ];
 
-// ========================
-// PELIN TOIMINNOT
-// ========================
+const swedenQuestions = [
+ ["Mikä on Ruotsin pääkaupunki?",["Oslo","Tukholma","Helsinki","Göteborg"],1],
+ ["Minkä värinen Ruotsin lipun tausta on?",["Punainen","Sininen","Vihreä","Valkoinen"],1],
+ ["Minkä värinen risti Ruotsin lipussa on?",["Keltainen","Musta","Punainen","Valkoinen"],0],
+ ["Mikä on Ruotsin virallinen kieli?",["Norja","Tanska","Ruotsi","Suomi"],2],
+ ["Mikä valuutta Ruotsissa on käytössä?",["Euro","Kruunu","Dollari","Punta"],1],
+ ["Mikä on Ruotsin suurin kaupunki?",["Malmö","Uppsala","Tukholma","Kiruna"],2],
+ ["Mikä on Ruotsin kansallispäivä?",["6. kesäkuuta","1. toukokuuta","24. joulukuuta","1. tammikuuta"],0],
+ ["Mikä on Ruotsin tunnettu automerkki?",["Volvo","Ferrari","Toyota","Tesla"],0],
+ ["Mikä on Ruotsin suurin järvi?",["Vättern","Vänern","Saimaa","Mälaren"],1],
+ ["Mikä meri sijaitsee Ruotsin itäpuolella?",["Välimeri","Itämeri","Pohjanmeri","Mustameri"],1],
+ ["Mikä on Ruotsin kuninkaan nimi?",["Kaarle XVI Kustaa","Kaarle XII","Erik XIV","Oskar II"],0],
+ ["Mikä on Ruotsin parlamentin nimi?",["Eduskunta","Riksdag","Storting","Folketing"],1],
+ ["Mikä on Ruotsin naapurimaa lännessä?",["Norja","Saksa","Puola","Tanska"],0],
+ ["Mikä on Ruotsin naapurimaa pohjoisessa?",["Tanska","Suomi","Islanti","Viro"],1],
+ ["Mikä on Ruotsin toiseksi suurin kaupunki?",["Lund","Umeå","Göteborg","Örebro"],2],
+ ["Mikä eläin on Ruotsissa yleinen metsissä?",["Leijona","Hirvi","Kameli","Panda"],1],
+ ["Mikä on Ruotsin kuuluisa jäästä rakennettu hotelli?",["Icehotel","Snow Palace","Frozen House","Ice Castle"],0],
+ ["Mikä on Ruotsin lipun muoto?",["Neliö","Suorakulmio","Ympyrä","Kolmio"],1],
+ ["Mikä on Ruotsin pohjoisin maakunta?",["Skåne","Dalarna","Lappi","Norrbotten"],3],
+ ["Mikä näistä on tunnettu ruotsalainen huonekaluyritys?",["IKEA","Nintendo","Samsung","Adidas"],0]
+];
 
-let questions = [];
-let current = 0;
-let locked = false;
-let playerName = "";
+let player = "";
 let gameName = "";
+let questions = [];
+let questionIndex = 0;
+let correctAnswers = 0;
+let answered = false;
 
 function hideAll() {
-  document.getElementById("start").classList.add("hidden");
-  document.getElementById("menu").classList.add("hidden");
-  document.getElementById("game").classList.add("hidden");
+  ["startScreen","menu","game","finished"].forEach(id =>
+    document.getElementById(id).classList.add("hidden")
+  );
 }
 
-function openMenu() {
-
+function startGame() {
   gameName = document.getElementById("gameName").value.trim();
-  playerName = document.getElementById("playerName").value.trim();
+  player = document.getElementById("playerName").value.trim();
 
-  if (!gameName || !playerName) {
-    alert("Kirjoita molemmat nimet!");
+  if (!gameName || !player) {
+    alert("Kirjoita ensin pelin nimi ja pelaajan nimi!");
     return;
   }
 
+  document.getElementById("gameTitle").textContent = gameName;
+  document.getElementById("welcome").textContent = "Tervetuloa, " + player + "!";
   hideAll();
-
   document.getElementById("menu").classList.remove("hidden");
-
-  document.getElementById("gameTitle").textContent =
-    "🎮 " + gameName;
-
-  document.getElementById("welcome").textContent =
-    "Tervetuloa " + playerName + "! 🎉";
+  updateTimer();
 }
 
-function startGame(category) {
+function chooseCategory(category) {
+  if (category === "general") questions = generalQuestions;
+  if (category === "christmas") questions = christmasQuestions;
+  if (category === "sweden") questions = swedenQuestions;
 
-  questions = category === "christmas" ? christmas : basic;
+  questionIndex = 0;
+  correctAnswers = 0;
 
-  current = 0;
+  const titles = {
+    general: "🌍 Peruskysymykset",
+    christmas: "🎄 Joulukysymykset",
+    sweden: "🇸🇪 Ruotsin värit"
+  };
 
+  document.getElementById("categoryTitle").textContent = titles[category];
   hideAll();
-
   document.getElementById("game").classList.remove("hidden");
-
-  document.getElementById("title").textContent =
-    category === "christmas" ?
-    "🎄 JOULUKYSYMYKSET" :
-    "🧠 PERUSKYSYMYKSET";
-
-  document.getElementById("player").textContent =
-    "Pelaaja: " + playerName;
-
   showQuestion();
 }
 
 function showQuestion() {
-
-  locked = false;
-
-  const q = questions[current];
+  answered = false;
+  const q = questions[questionIndex];
 
   document.getElementById("progress").textContent =
-    `Kysymys ${current+1} / ${questions.length}`;
+    "Kysymys " + (questionIndex + 1) + " / " + questions.length;
 
-  document.getElementById("question").textContent = q.q;
+  document.getElementById("question").textContent = q[0];
+  document.getElementById("feedback").textContent = "";
+  document.getElementById("nextButton").classList.add("hidden");
 
-  document.getElementById("message").textContent =
-    "Valitse vastaus!";
-
-  document.getElementById("light").style.background = "gray";
-
-  document.getElementById("light").style.boxShadow = "none";
-
-  document.getElementById("next").classList.add("hidden");
-
-  const area = document.getElementById("answers");
-
+  const area = document.getElementById("answerArea");
   area.innerHTML = "";
 
-  q.a.forEach((answer,index) => {
-
-    const btn = document.createElement("button");
-
-    btn.textContent = answer;
-
-    btn.onclick = () => checkAnswer(index,btn);
-
-    area.appendChild(btn);
-
+  q[1].forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer;
+    button.onclick = () => checkAnswer(index, button);
+    area.appendChild(button);
   });
 }
 
-function checkAnswer(index,btn) {
+function checkAnswer(index, button) {
+  if (answered) return;
 
-  if (locked) return;
+  const correct = questions[questionIndex][2];
 
-  const light = document.getElementById("light");
+  if (index === correct) {
+    answered = true;
+    correctAnswers++;
+    button.style.background = "#36d66b";
+    button.style.color = "#073b18";
 
-  if (index === questions[current].c) {
+    document.getElementById("feedback").textContent = "🟢 OIKEIN! Hienoa!";
+    document.getElementById("nextButton").classList.remove("hidden");
 
-    locked = true;
-
-    light.style.background = "#22c55e";
-
-    light.style.boxShadow = "0 0 25px #22c55e";
-
-    btn.style.background = "#16a34a";
-
-    document.getElementById("message").textContent =
-      "✅ OIKEIN! Pääset eteenpäin!";
-
-    document.getElementById("next").classList.remove("hidden");
-
+    document.querySelectorAll(".answer").forEach(b => b.disabled = true);
   } else {
-
-    light.style.background = "#ef4444";
-
-    light.style.boxShadow = "0 0 25px #ef4444";
-
-    btn.style.background = "#dc2626";
-
-    btn.disabled = true;
-
-    document.getElementById("message").textContent =
-      "❌ VÄÄRIN! Yritä uudelleen!";
-
+    button.style.background = "#ed4b4b";
+    button.style.color = "white";
+    button.disabled = true;
+    document.getElementById("feedback").textContent = "🔴 VÄÄRIN! Yritä uudelleen.";
   }
-
 }
 
 function nextQuestion() {
+  questionIndex++;
 
-  current++;
+  if (questionIndex >= questions.length) {
+    hideAll();
+    document.getElementById("finished").classList.remove("hidden");
+    document.getElementById("result").textContent =
+      "Hyvä peli, " + player + "!";
 
-  if (current >= questions.length) {
-
-    document.getElementById("game").innerHTML = `
-      <h1>🏆 ONNEKSI OLKOON!</h1>
-      <h2 id="finishedPlayer"></h2>
-      <p>Suoritit kaikki ${questions.length} kysymystä!</p>
-      <button onclick="backMenu()">TAKAISIN VALIKKOON</button>
-    `;
-
-    document.getElementById("finishedPlayer").textContent =
-      playerName + "! 🎉";
-
-  } else {
-
-    showQuestion();
-
-  }
-
-}
-
-function backMenu() {
-
-  hideAll();
-
-  document.getElementById("game").innerHTML = `
-    <h1 id="title"></h1>
-    <p id="player"></p>
-    <p id="progress"></p>
-    <div id="light"></div>
-    <h2 id="question"></h2>
-    <div id="answers"></div>
-    <p id="message">Valitse vastaus!</p>
-    <button id="next" class="hidden" onclick="nextQuestion()">SEURAAVA ➜</button>
-    <button onclick="backMenu()">TAKAISIN VALIKKOON</button>
-  `;
-
-  document.getElementById("menu").classList.remove("hidden");
-
-}
-
-// ========================
-// AJASTIN
-// ========================
-
-// Keskiviikko 16.12.2026 klo 17.50
-// Suomen aikavyöhyke UTC+2
-
-const deadline = new Date(
-  "2026-12-16T17:50:00+02:00"
-).getTime();
-
-function updateTimer() {
-
-  let remaining = deadline - Date.now();
-
-  if (remaining <= 0) {
-
-    ["days","hours","minutes","seconds"].forEach(id => {
-      document.getElementById(id).textContent = "00";
-    });
-
-    document.getElementById("timerMessage").textContent =
-      "🎉 Keskiviikon aika on koittanut!";
+    document.getElementById("score").textContent =
+      "Sait oikein " + correctAnswers + " / " + questions.length +
+      " kysymystä.";
 
     return;
   }
 
-  const days = Math.floor(remaining / 86400000);
-
-  const hours = Math.floor((remaining % 86400000) / 3600000);
-
-  const minutes = Math.floor((remaining % 3600000) / 60000);
-
-  const seconds = Math.floor((remaining % 60000) / 1000);
-
-  document.getElementById("days").textContent = days;
-
-  document.getElementById("hours").textContent =
-    String(hours).padStart(2,"0");
-
-  document.getElementById("minutes").textContent =
-    String(minutes).padStart(2,"0");
-
-  document.getElementById("seconds").textContent =
-    String(seconds).padStart(2,"0");
-
+  showQuestion();
 }
 
-updateTimer();
+function backMenu() {
+  hideAll();
+  document.getElementById("menu").classList.remove("hidden");
+}
 
-setInterval(updateTimer,1000);
+const deadline = new Date("2026-12-16T17:50:00+02:00");
 
+function updateTimer() {
+  const timer = document.getElementById("timer");
+
+  function tick() {
+    const difference = deadline - new Date();
+
+    if (difference <= 0) {
+      timer.textContent = "⏰ Aika on tullut!";
+      return;
+    }
+
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference % 86400000) / 3600000);
+    const minutes = Math.floor((difference % 3600000) / 60000);
+    const seconds = Math.floor((difference % 60000) / 1000);
+
+    timer.textContent =
+      "⏳ Aikaa jäljellä: " + days + " pv " +
+      hours + " h " + minutes + " min " + seconds + " s";
+  }
+
+  tick();
+  if (window.timerInterval) clearInterval(window.timerInterval);
+  window.timerInterval = setInterval(tick, 1000);
+}
 </script>
-
 </body>
 </html>
