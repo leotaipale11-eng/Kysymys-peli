@@ -4,723 +4,552 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tietovisa V5.3 – Joulu Special</title>
-
+<title>TIETOVISA V12.34 – MEGA-PÄIVITYS</title>
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --blue: #1769aa;
+  --dark: #102b46;
+  --light: #eaf5ff;
 }
-
+* { box-sizing: border-box; }
 body {
   margin: 0;
   min-height: 100vh;
-  padding: 18px;
   font-family: Arial, sans-serif;
+  color: var(--dark);
+  background: linear-gradient(135deg,#dceeff,#ffffff,#d9eaff);
+}
+header {
+  background: linear-gradient(120deg,#0757a5,#1686d9);
   color: white;
+  padding: 24px 12px;
   text-align: center;
-  background:
-    radial-gradient(circle at 15% 15%, #ffffff22 2px, transparent 3px),
-    radial-gradient(circle at 80% 30%, #ffffff22 2px, transparent 3px),
-    linear-gradient(145deg, #082e20, #145b35, #7d1825);
-  background-size: 90px 90px, 120px 120px, cover;
-  background-attachment: fixed;
+  box-shadow: 0 4px 14px #0002;
 }
-
-.snow {
-  position: fixed;
-  top: -30px;
-  color: white;
-  font-size: 22px;
-  pointer-events: none;
-  z-index: 0;
-  animation: snowfall linear infinite;
-  opacity: .8;
+header h1 { margin: 0; font-size: clamp(26px,5vw,42px); }
+header p { margin: 8px 0 0; }
+main {
+  width: min(900px,94%);
+  margin: 22px auto;
 }
-
-@keyframes snowfall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-  }
+.panel {
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 18px #1232;
 }
-
-.container {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 680px;
-  margin: 25px auto;
-  padding: 25px;
-  border-radius: 22px;
-  background: rgba(5, 28, 19, .88);
-  border: 2px solid #d9b75c;
-  box-shadow: 0 8px 30px #0007;
-}
-
-.hidden {
-  display: none !important;
-}
-
-h1 {
-  font-size: 30px;
-  margin-top: 5px;
-  color: #ffe7a0;
-}
-
-h2 {
-  color: #ffe7a0;
-}
-
-.logo {
-  font-size: 60px;
-}
-
-.subtitle {
-  color: #e8f5e9;
-}
-
+h2 { text-align: center; margin-top: 5px; }
 input {
+  display: block;
   width: 100%;
-  padding: 15px;
-  margin: 9px 0;
-  border: 2px solid #d9b75c;
+  padding: 13px;
+  margin: 10px 0;
+  border: 2px solid #c5d9ec;
   border-radius: 10px;
-  font-size: 17px;
+  font-size: 16px;
 }
-
 button {
-  width: 100%;
-  padding: 14px;
-  margin: 7px 0;
   border: 0;
-  border-radius: 11px;
-  font-size: 17px;
+  border-radius: 12px;
+  padding: 13px 17px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
-  background: #e8c65c;
-  color: #24351f;
-  transition: .2s;
+  transition: transform .12s, filter .12s;
 }
-
-button:hover {
-  filter: brightness(1.1);
-  transform: scale(1.01);
+button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.primary {
+  background: var(--blue);
+  color: white;
+  width: 100%;
+  margin-top: 8px;
 }
-
-button:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
-
 .category {
-  background: #f5f0df;
-  color: #17432b;
-}
-
-.christmas {
-  background: linear-gradient(90deg, #b51f32, #176b3a);
-  color: white;
-  border: 2px solid #e8c65c;
-}
-
-.sweden {
-  background: #ffda44;
-  color: #174b91;
-  border: 3px solid #174b91;
-}
-
-.coming {
-  background: #777;
-  color: white;
-}
-
-.update-box {
-  margin-top: 28px;
-  padding: 18px;
-  text-align: left;
-  border: 2px solid #e8c65c;
-  border-radius: 14px;
-  background: #102e20;
-}
-
-.update-box h2 {
-  text-align: center;
-  color: #ffe7a0;
-}
-
-.update-version {
-  color: #ffe17c;
-  font-size: 21px;
-  font-weight: bold;
-}
-
-.update-name {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 8px 0;
-}
-
-.update-box ul {
-  padding-left: 22px;
-  line-height: 1.7;
-}
-
-#timer {
-  margin: 18px 0;
-  color: #ffe17c;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-#progress {
-  color: #e6f3e7;
-}
-
-#question {
-  margin: 25px 0;
-  line-height: 1.4;
-}
-
-#answerArea {
-  display: grid;
-  gap: 9px;
-}
-
-.answer {
-  background: #fffdf4;
-  color: #17432b;
-}
-
-#feedback {
-  min-height: 35px;
-  margin: 15px 0;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-#nextButton {
-  background: #39ce70;
-  color: #073b18;
-}
-
-.footer {
-  margin-top: 20px;
-  color: #e1e9df;
-  font-size: 13px;
-}
-
-.garland {
-  font-size: 23px;
-  letter-spacing: 5px;
+  display: block;
+  width: 100%;
   margin: 10px 0;
+  padding: 17px;
+  text-align: left;
+  background: #eaf4ff;
+  color: #123b60;
+  border: 2px solid #c9e2f8;
 }
+.category.finland {
+  background: linear-gradient(100deg,#e8f4ff,#fff);
+  border: 2px solid #1769aa;
+}
+.answer {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  background: #edf4fa;
+  color: #17344e;
+  text-align: left;
+  border: 2px solid #d5e2ed;
+}
+.answer.correct {
+  background: #c9f3d4;
+  border-color: #23994a;
+  color: #12552b;
+}
+.answer.wrong {
+  background: #ffd5d5;
+  border-color: #d33;
+  color: #8c1717;
+}
+#feedback {
+  min-height: 28px;
+  text-align: center;
+  font-weight: bold;
+  margin: 14px 0;
+}
+.small {
+  text-align: center;
+  color: #52697e;
+  font-size: 14px;
+}
+.timer {
+  background: #102b46;
+  color: white;
+  text-align: center;
+  border-radius: 14px;
+  padding: 14px;
+  margin: 16px 0;
+}
+.timer strong { display: block; font-size: 25px; margin-top: 6px; }
+.update {
+  background: #f0f7ff;
+  border-left: 5px solid #1769aa;
+  padding: 14px;
+  border-radius: 9px;
+  margin-top: 18px;
+}
+.hidden { display: none; }
+.back {
+  background: #dceaf7;
+  color: #17344e;
+  margin-bottom: 12px;
+}
+#progress { text-align:center; font-weight:bold; }
+footer { text-align:center; padding: 20px; color:#52697e; }
 </style>
 </head>
-
 <body>
 
-<!-- LUMIHIUTALEET -->
-<div class="snow" style="left:8%;animation-duration:12s;">❄</div>
-<div class="snow" style="left:22%;animation-duration:17s;animation-delay:2s;">❅</div>
-<div class="snow" style="left:43%;animation-duration:14s;animation-delay:1s;">❄</div>
-<div class="snow" style="left:65%;animation-duration:19s;animation-delay:4s;">❅</div>
-<div class="snow" style="left:83%;animation-duration:13s;animation-delay:3s;">❄</div>
-<div class="snow" style="left:95%;animation-duration:16s;animation-delay:5s;">❅</div>
+<header>
+  <h1>🧠 TIETOVISA</h1>
+  <p>V12.34 – MEGA-PÄIVITYS 🚀</p>
+</header>
 
-<!-- ALOITUS -->
-<div class="container" id="startScreen">
+<main>
+  <section id="start" class="panel">
+    <h2>🎮 Tervetuloa tietovisaan!</h2>
+    <p class="small">Kirjoita pelaajan nimi ja aloita peli.</p>
+    <input id="playerName" maxlength="24" placeholder="Pelaajan nimi">
+    <button class="primary" onclick="startGame()">ALOITA PELI</button>
 
-  <div class="logo">🎄</div>
-  <div class="garland">✨ 🎁 ✨</div>
-
-  <h1>TIETOVISA V5.3</h1>
-  <h2>JOULUSPECIAL</h2>
-
-  <p class="subtitle">
-    Tervetuloa pelaamaan joulun suurinta tietovisaa!
-  </p>
-
-  <input
-    id="gameName"
-    type="text"
-    placeholder="Kirjoita pelin nimi"
-    maxlength="35"
-  >
-
-  <input
-    id="playerName"
-    type="text"
-    placeholder="Kirjoita pelaajan nimi"
-    maxlength="25"
-  >
-
-  <button onclick="startGame()">
-    🎮 ALOITA PELI
-  </button>
-
-  <div class="update-box">
-    <h2>📢 PÄIVITYSTIEDOT</h2>
-
-    <div class="update-version">V5.3</div>
-
-    <div class="update-name">
-      🎄 JOULUSPECIAL – SUURPÄIVITYS
+    <div class="timer">
+      ⏱️ SEURAAVA AJASTIMEN MÄÄRÄAIKA
+      <strong id="countdown">Ladataan...</strong>
+      <div>Lauantai 19.12.2026 klo 9.00</div>
     </div>
 
-    <p>Julkaistu: 15.12.2026</p>
+    <div class="update">
+      <strong>🆕 PÄIVITYSTIEDOT</strong>
+      <p><b>Versio:</b> V12.34</p>
+      <p><b>Päivityksen nimi:</b> MEGA-PÄIVITYS</p>
+      <p><b>Päivitys:</b> 15.12.2026</p>
+      <ul>
+        <li>Lisätty Suomalaisuus-kategoriat.</li>
+        <li>Lisätty 50 suomalaista peruskysymystä.</li>
+        <li>Lisätty 20 suomalaista ruokaa koskevaa kysymystä.</li>
+        <li>Lisätty 20 kouluruokakysymystä.</li>
+        <li>Lisätty 23 Suomen paikkakuntakysymystä.</li>
+        <li>Lisätty uusi lauantain ajastin.</li>
+        <li>Parannettu pelin ulkoasua.</li>
+      </ul>
+    </div>
+  </section>
 
-    <strong>Mitä uutta?</strong>
+  <section id="menu" class="panel hidden">
+    <h2>📚 Kategoriat</h2>
+    <p id="welcome" class="small"></p>
+    <div id="mainCategories">
+      <button class="category" onclick="chooseCategory('general')">🌍 Yleinen tietovisa</button>
+      <button class="category" onclick="openFinland()">🇫🇮 Suomalaisuus-kategoriat</button>
+      <button class="category" onclick="chooseCategory('christmas')">🎄 Joulukategoria</button>
+      <button class="category" onclick="chooseCategory('sweden')">🇸🇪 Ruotsin värit</button>
+    </div>
+    <div id="finlandCategories" class="hidden">
+      <button class="back" onclick="closeFinland()">⬅ Takaisin kategorioihin</button>
+      <h2>🇫🇮 Suomalaisuus-kategoriat</h2>
+      <button class="category finland" onclick="chooseCategory('finland')">🇫🇮 Suomalaiset peruskysymykset – 50 kysymystä</button>
+      <button class="category finland" onclick="chooseCategory('food')">🍲 Suomalaiset ruoat – 20 kysymystä</button>
+      <button class="category finland" onclick="chooseCategory('schoolfood')">🏫 Kouluruoat – 20 kysymystä</button>
+      <button class="category finland" onclick="chooseCategory('towns')">📍 Suomen paikkakunnat – 23 kysymystä</button>
+    </div>
+  </section>
 
-    <ul>
-      <li>12 uutta joulukysymystä.</li>
-      <li>Joulukategoriassa nyt 19 kysymystä.</li>
-      <li>Uusi punainen, vihreä ja kultainen jouluteema.</li>
-      <li>Joulutausta ja liikkuvat lumihiutaleet.</li>
-      <li>Joulukategoria sai oman ulkoasun.</li>
-      <li>Vanhat kategoriat säilytetty.</li>
-    </ul>
-  </div>
+  <section id="quiz" class="panel hidden">
+    <button class="back" onclick="backToMenu()">⬅ Kategorioihin</button>
+    <p id="quizCategory" class="small"></p>
+    <p id="progress"></p>
+    <h2 id="question"></h2>
+    <div id="answers"></div>
+    <div id="feedback"></div>
+    <button id="nextButton" class="primary hidden" onclick="nextQuestion()">SEURAAVA KYSYMYS ➜</button>
+  </section>
 
-  <div class="footer">
-    TIETOVISA V5.3 – JOULUSPECIAL
-  </div>
+  <section id="end" class="panel hidden">
+    <h2>🏆 Hienoa, peli päättyi!</h2>
+    <p id="finalScore" class="small"></p>
+    <button class="primary" onclick="backToMenu()">TAKAISIN KATEGORIOIHIN</button>
+  </section>
+</main>
 
-</div>
-
-<!-- VALIKKO -->
-<div class="container hidden" id="menu">
-
-  <div class="logo">🎅</div>
-
-  <h1 id="gameTitle">TIETOVISA</h1>
-
-  <p id="welcome"></p>
-
-  <div id="timer"></div>
-
-  <h2>Valitse kysymyskategoria</h2>
-
-  <button class="category" onclick="chooseCategory('general')">
-    🌍 Peruskysymykset
-  </button>
-
-  <button class="christmas" onclick="chooseCategory('christmas')">
-    🎄 JOULUKYSYMYKSET – 19 KYSYMYSTÄ
-  </button>
-
-  <button class="sweden" onclick="chooseCategory('sweden')">
-    🇸🇪 RUOTSIN VÄRIT – 20 KYSYMYSTÄ
-  </button>
-
-  <button class="coming" disabled>
-    🏫 Kouluun liittyvät kysymykset – TULOSSA PIAN
-  </button>
-
-  <div class="footer">
-    🎄 TIETOVISA V5.3 🎄
-  </div>
-
-</div>
-
-<!-- PELINÄKYMÄ -->
-<div class="container hidden" id="game">
-
-  <div class="garland">🎄 ✨ 🎄</div>
-
-  <h1 id="categoryTitle"></h1>
-
-  <p id="progress"></p>
-
-  <h2 id="question"></h2>
-
-  <div id="answerArea"></div>
-
-  <div id="feedback"></div>
-
-  <button id="nextButton" class="hidden" onclick="nextQuestion()">
-    SEURAAVA KYSYMYS ➜
-  </button>
-
-  <button onclick="backMenu()">
-    TAKAISIN VALIKKOON
-  </button>
-
-</div>
-
-<!-- LOPPUNÄKYMÄ -->
-<div class="container hidden" id="finished">
-
-  <div class="logo">🏆</div>
-
-  <h1>Peli päättyi!</h1>
-
-  <h2 id="result"></h2>
-
-  <p id="score"></p>
-
-  <button onclick="backMenu()">
-    TAKAISIN VALIKKOON
-  </button>
-
-</div>
+<footer>TIETOVISA V12.34 – MEGA-PÄIVITYS 🇫🇮</footer>
 
 <script>
+const q = (question, options, correct) => ({question, options, correct});
 
-// =====================================
-// PERUSKYSYMYKSET
-// =====================================
+const questions = {
+general: [
+q("Mikä on maailman suurin valtameri?",["Tyynimeri","Atlantti","Intian valtameri","Jäämeri"],0),
+q("Kuinka monta päivää on tavallisessa vuodessa?",["364","365","366","360"],1),
+q("Mikä planeetta tunnetaan punaisena planeettana?",["Venus","Mars","Jupiter","Merkurius"],1),
+q("Mikä on Japanin pääkaupunki?",["Osaka","Kioto","Tokio","Hiroshima"],2),
+q("Mikä eläin on maailman suurin nisäkäs?",["Afrikannorsu","Sinivalas","Kirahvi","Virtahepo"],1),
+q("Kuinka monta sivua kolmiolla on?",["2","3","4","5"],1),
+q("Mikä kaasu on tärkeä ihmisen hengitykselle?",["Happi","Helium","Vety","Neon"],0),
+q("Mikä on Egyptin kuuluisa suuri joki?",["Amazon","Niili","Tonava","Rein"],1),
+q("Mikä soitin sisältää koskettimia?",["Rumpu","Huilu","Piano","Kitara"],2),
+q("Mikä on viikon ensimmäinen päivä Suomessa kalenterissa?",["Maanantai","Tiistai","Lauantai","Sunnuntai"],0)
+],
 
-const generalQuestions = [
- ["Mikä on Suomen pääkaupunki?",["Helsinki","Turku","Tampere","Oulu"],0],
- ["Kuinka monta jalkaa hämähäkillä on?",["6","8","10","4"],1],
- ["Mikä planeetta tunnetaan punaisena planeettana?",["Venus","Mars","Jupiter","Saturnus"],1],
- ["Paljonko on 12 × 5?",["50","55","60","65"],2],
- ["Mikä on maailman suurin nisäkäs?",["Norsu","Sinivalas","Kirahvi","Hai"],1],
- ["Mitä H2O tarkoittaa?",["Suola","Vesi","Happi","Sokeri"],1],
- ["Missä maassa Eiffel-torni sijaitsee?",["Italia","Ranska","Saksa","Espanja"],1],
- ["Kuinka monta minuuttia tunnissa on?",["30","45","60","100"],2],
- ["Mikä seuraavista on nisäkäs?",["Delfiini","Hai","Krokotiili","Taimen"],0],
- ["Mikä on Japanin pääkaupunki?",["Osaka","Kioto","Tokio","Hiroshima"],2],
- ["Paljonko on 100 ÷ 4?",["20","25","30","40"],1],
- ["Mitä syntyy, kun sininen ja keltainen sekoitetaan?",["Punainen","Vihreä","Oranssi","Violetti"],1],
- ["Kuinka monta päivää viikossa on?",["5","6","7","8"],2],
- ["Mikä on aurinkokunnan suurin planeetta?",["Maa","Mars","Jupiter","Venus"],2],
- ["Mikä on Suomen kansalliseläin?",["Susi","Karhu","Kettu","Hirvi"],1],
- ["Kuinka monta kuukautta vuodessa on?",["10","11","12","13"],2],
- ["Mikä on maailman korkein vuori?",["Kilimanjaro","Mount Everest","Mont Blanc","K2"],1],
- ["Paljonko on 9 × 9?",["72","81","90","99"],1],
- ["Mikä on Ruotsin pääkaupunki?",["Oslo","Tukholma","Kööpenhamina","Helsinki"],1]
-];
+finland: [
+q("Mikä on Suomen pääkaupunki?",["Turku","Helsinki","Tampere","Oulu"],1),
+q("Mikä on Suomen kansalliseläin?",["Karhu","Susi","Ilves","Hirvi"],0),
+q("Mikä on Suomen kansallislintu?",["Joutsen","Kotka","Varis","Kurki"],0),
+q("Mikä on Suomen kansalliskukka?",["Ruusu","Kielo","Orvokki","Auringonkukka"],1),
+q("Mikä on Suomen rahayksikkö?",["Kruunu","Euro","Markka","Punta"],1),
+q("Minä vuonna Suomi itsenäistyi?",["1905","1917","1920","1939"],1),
+q("Mikä on Suomen pisin joki?",["Kemijoki","Kokemäenjoki","Tornionjoki","Kymijoki"],0),
+q("Mikä on Suomen korkein kohta?",["Halti","Koli","Saana","Korvatunturi"],0),
+q("Mikä on Suomen suurin järvi?",["Päijänne","Saimaa","Inarijärvi","Oulujärvi"],1),
+q("Mikä on Suomen kansallispuu?",["Koivu","Mänty","Kuusi","Tammi"],1),
+q("Mikä on Suomen virallinen pääkieli?",["Suomi","Norja","Tanska","Islanti"],0),
+q("Mikä on Suomen toinen kansalliskieli?",["Englanti","Ruotsi","Saksa","Ranska"],1),
+q("Mikä juhlapäivä on 6. joulukuuta?",["Vappu","Itsenäisyyspäivä","Juhannus","Loppiainen"],1),
+q("Mikä on Suomen pohjoisin maakunta?",["Uusimaa","Lappi","Kainuu","Satakunta"],1),
+q("Mikä meri sijaitsee Suomen länsipuolella?",["Välimeri","Itämeri","Pohjanmeri","Mustameri"],1),
+q("Mikä on Suomen suurin saari?",["Föglö","Soisalo","Hailuoto","Suursaari"],1),
+q("Mikä eläin nukkuu talviunta?",["Karhu","Orava","Jänis","Kettu"],0),
+q("Mikä on Suomen kansallissoitin?",["Kantele","Viulu","Harmonikka","Saksofoni"],0),
+q("Mikä on Suomen tunnettu järvialue?",["Järvi-Suomi","Pohjanmaa","Tunturi-Lappi","Saaristomeri"],0),
+q("Mikä on Suomen lipun pääväri sinisen lisäksi?",["Punainen","Valkoinen","Keltainen","Vihreä"],1),
+q("Mikä on Suomen suurin kaupunki asukasluvultaan?",["Helsinki","Tampere","Turku","Oulu"],0),
+q("Mikä eläin on poro?",["Kissaeläin","Hirvieläin","Jyrsijä","Lintulaji"],1),
+q("Mikä on Suomen tunnettu joulupukin kotipaikka?",["Rovaniemi","Vaasa","Lahti","Kotka"],0),
+q("Mikä on Suomen kansallispäivä?",["6. joulukuuta","1. toukokuuta","24. kesäkuuta","1. tammikuuta"],0),
+q("Mikä näistä on Suomen naapurimaa?",["Espanja","Ruotsi","Italia","Puola"],1),
+q("Mikä on Suomen itänaapuri?",["Norja","Ruotsi","Venäjä","Viro"],2),
+q("Mikä on Suomen länsinaapuri?",["Ruotsi","Latvia","Saksa","Tanska"],0),
+q("Mikä on Suomen etelänaapuri meren toisella puolella?",["Viro","Islanti","Puola","Liettua"],0),
+q("Mikä on Suomen pohjoisnaapuri?",["Portugali","Norja","Belgia","Sveitsi"],1),
+q("Mikä on Suomen tunnettu saaristoalue lounaisrannikolla?",["Saaristomeri","Saimaa","Päijänne","Oulujärvi"],0),
+q("Mikä kaupunki tunnetaan nimellä Manse?",["Tampere","Kuopio","Pori","Joensuu"],0),
+q("Mikä on Suomen itsenäisyyspäivän kuukausi?",["Marraskuu","Joulukuu","Tammikuu","Lokakuu"],1),
+q("Mikä on Suomen tunnettu talviurheilulaji?",["Hiihto","Surffaus","Rullaluistelu","Pesäpallo"],0),
+q("Mikä on Suomen kansalliseepos?",["Kalevala","Tuntematon sotilas","Seitsemän veljestä","Koiramäen Suomen historia"],0),
+q("Kuka kirjoitti Seitsemän veljestä?",["Aleksis Kivi","Mika Waltari","J. L. Runeberg","Eino Leino"],0),
+q("Mikä on Suomen suurin maakunta pinta-alaltaan?",["Lappi","Uusimaa","Kanta-Häme","Kymenlaakso"],0),
+q("Mikä on Suomen tunnettu tunturi Käsivarressa?",["Halti","Pyynikki","Vaarunvuori","Aulangonvuori"],0),
+q("Mikä on Suomen pohjoisin suuri kaupunki?",["Rovaniemi","Helsinki","Turku","Lohja"],0),
+q("Mikä näistä on suomalainen urheilulaji?",["Pesäpallo","Kriketti","Rugby","Lacrosse"],0),
+q("Mikä on Suomen tunnettu järvikaupunki Pohjois-Savossa?",["Kuopio","Kemi","Hanko","Salo"],0),
+q("Mikä on Suomen itsenäisyyspäivän päivämäärä?",["6.12.","1.5.","24.12."," juhannus"],0),
+q("Mikä on Suomen kansallisperhonen?",["Paistetuorejuustokoi","Mäntykiitäjä","Ei virallista kansallisperhosta","Sitruunaperhonen"],2),
+q("Mikä on Suomen lipun kuvio?",["Punainen tähti","Sininen risti","Vihreä ympyrä","Keltainen raita"],1),
+q("Mikä on Suomen tunnettu kesäjuhla?",["Juhannus","Halloween","Loppiainen","Ystävänpäivä"],0),
+q("Mikä eläin on Suomen metsissä yleinen?",["Hirvi","Leijona","Kenguru","Panda"],0),
+q("Mikä on Suomen suurin hiihtokeskusalue tunnettu Lapissa?",["Levi","Hanko","Naantali","Loviisa"],0),
+q("Mikä kaupunki sijaitsee Ahvenanmaalla?",["Maarianhamina","Kokkola","Lappeenranta","Mikkeli"],0),
+q("Mikä on Suomen tunnettu vesiputous Kuusamossa?",["Kiutaköngäs","Imatrankoski","Korkeakoski","Hepoköngäs"],0),
+q("Mikä on Suomen yleinen havupuu?",["Mänty","Banaani","Palmu","Oliivipuu"],0),
+q("Mikä on Suomen tunnettu kesäinen marja?",["Mustikka","Kookos","Mango","Papaija"],0)
+],
 
-// =====================================
-// JOULUKYSYMYKSET – 19 KAPPALETTA
-// =====================================
+food: [
+q("Mikä ruoka tunnetaan suomalaisena perinneruokana?",["Karjalanpiirakka","Pizza","Taco","Sushi"],0),
+q("Mitä perinteisesti laitetaan karjalanpiirakan päälle?",["Munavoita","Ketsuppia","Suklaata","Hilloa"],0),
+q("Mistä kalakukko yleensä valmistetaan?",["Kalasta ja ruisleivästä","Kanasta ja riisistä","Omenasta","Perunasta ja suklaasta"],0),
+q("Mikä on suomalainen makea leivonnainen?",["Korvapuusti","Croissant","Baklava","Donitsi"],0),
+q("Mitä hernekeitossa yleensä on?",["Herneitä","Mansikoita","Riisiä","Nuudeleita"],0),
+q("Mikä on mämmi?",["Perinteinen pääsiäisruoka","Jäätelö","Juusto","Kalaruoka"],0),
+q("Mistä mustikkapiirakka yleensä tehdään?",["Mustikoista","Tomaateista","Kurkuista","Sipuleista"],0),
+q("Mikä on rieska?",["Leipä","Keitto","Juusto","Juoma"],0),
+q("Mikä on suomalainen jouluruoka?",["Joulukinkku","Taco","Hampurilainen","Sushi"],0),
+q("Mikä näistä on suomalainen marja?",["Lakka","Banaani","Ananas","Avokado"],0),
+q("Mitä lohikeitossa on?",["Lohta","Naudanlihaa","Kanaa","Sieniä"],0),
+q("Mikä ruoka valmistetaan usein puolukoista?",["Puolukkahillo","Suklaakakku","Pannukakku","Pasta"],0),
+q("Mikä on perinteinen suomalainen laatikkoruoka?",["Porkkanalaatikko","Lasagne","Nachot","Ramen"],0),
+q("Mikä on leipäjuusto?",["Juusto","Kakku","Kala","Marja"],0),
+q("Mitä tehdään usein juhannuksena grillissä?",["Makkaraa","Piparkakkuja","Mämmiä","Riisipuuroa"],0),
+q("Mikä on suomalainen kalalaji?",["Muikku","Tonnikala","Klovnikala","Miekkakala"],0),
+q("Mikä on vispipuuro usein valmistettu?",["Puolukasta","Kurkusta","Paprikasta","Kaalista"],0),
+q("Mikä näistä on suomalainen jälkiruoka?",["Pannukakku","Sushi","Tortilla","Falafel"],0),
+q("Mitä lanttulaatikossa on pääraaka-aineena?",["Lanttua","Perunaa","Riisiä","Omenaa"],0),
+q("Mikä on suomalainen perinteinen kahvileipä?",["Pulla","Taco","Hot dog","Samosa"],0)
+],
 
-const christmasQuestions = [
+schoolfood: [
+q("Mikä näistä on tuttu kouluruoka Suomessa?",["Makaronilaatikko","Sushi","Taco bowl","Ramen"],0),
+q("Mitä tarjoillaan usein pinaattilettujen kanssa?",["Puolukkahilloa","Ketsuppia","Sinappia","Suklaakastiketta"],0),
+q("Mistä kalapuikot yleensä valmistetaan?",["Kalasta","Omenasta","Perunasta","Kaurasta"],0),
+q("Mikä lisuke tarjoillaan usein keiton kanssa?",["Leipä","Jäätelö","Karkki","Popcorn"],0),
+q("Mitä perunamuusi sisältää pääasiassa?",["Perunaa","Riisiä","Porkkanaa","Papua"],0),
+q("Mikä näistä on tavallinen kouluruokasalaatti?",["Porkkanaraaste","Suklaarouhe","Karkkisekoitus","Popcorn"],0),
+q("Mikä keitto voi olla koulun ruokalistalla?",["Hernekeitto","Suklaakeitto","Karkkikeitto","Jäätelökeitto"],0),
+q("Mitä makaronilaatikossa on yleensä?",["Makaronia","Nuudeleita","Riisikakkuja","Ohraa"],0),
+q("Mikä näistä on kasvisruoka?",["Kasvissosekeitto","Kinkkupizza","Lihapullat","Kananugetit"],0),
+q("Mitä kouluruoan kanssa juodaan usein?",["Maito tai vesi","Limsa","Energiajuoma","Kahvi"],0),
+q("Mikä on tavallinen lämmin lisuke?",["Keitetty peruna","Keksi","Suklaapatukka","Popcorn"],0),
+q("Mitä jauhelihakastikkeen kanssa usein syödään?",["Perunoita","Mansikoita","Piparkakkuja","Hedelmäkarkkeja"],0),
+q("Mikä näistä on kouluruokalan tuttu ruoka?",["Broilerikastike","Suklaafondue","Sushiannos","Tiramisu"],0),
+q("Mikä kasvis on oranssi ja usein raastettuna tarjolla?",["Porkkana","Kurkku","Salaatti","Herne"],0),
+q("Mikä näistä sopii kasvisruokapäivään?",["Linssikeitto","Pekonipasta","Kinkkukiusaus","Lihapullat"],0),
+q("Mitä kalakeiton liemessä usein on?",["Perunaa ja kalaa","Suklaata ja riisiä","Omenoita ja porkkanaa","Pastaa ja mansikoita"],0),
+q("Mikä on tavallinen kouluruoan jälkiruoka?",["Marjakiisseli","Karkkipussi","Suklaalevy","Hampurilainen"],0),
+q("Mitä tarjotaan usein puuron kanssa?",["Marjoja tai hilloa","Sinappia","Ketsuppia","Suolakurkkua"],0),
+q("Mikä ruoka tehdään usein uunissa vuoassa?",["Kiusaus","Smoothie","Hedelmälautanen","Salaattijuoma"],0),
+q("Mikä on kouluruokailun tärkeä tavoite?",["Tarjota ravitseva ateria koulupäivään","Korvata kaikki välitunnit","Tarjota vain jälkiruokaa","Olla kilpailu"],0)
+],
 
- ["Milloin Suomessa vietetään jouluaattoa?",["23.12.","24.12.","25.12.","26.12."],1],
+towns: [
+q("Missä kaupungissa sijaitsee Suomen pääkaupunki?",["Helsinki","Turku","Oulu","Lahti"],0),
+q("Mikä kaupunki tunnetaan Manse-nimellä?",["Tampere","Kuopio","Pori","Vaasa"],0),
+q("Missä kaupungissa sijaitsee Tuomiokirkko ja Turun linna?",["Turku","Joensuu","Kemi","Kajaani"],0),
+q("Mikä kaupunki sijaitsee Pohjois-Pohjanmaalla?",["Oulu","Kotka","Lohja","Hanko"],0),
+q("Mikä kaupunki tunnetaan yliopistostaan ja Puijosta?",["Kuopio","Rauma","Porvoo","Salo"],0),
+q("Missä kaupungissa järjestetään tunnettu Pori Jazz -festivaali?",["Pori","Lahti","Mikkeli","Kouvola"],0),
+q("Mikä kaupunki sijaitsee Päijät-Hämeessä?",["Lahti","Kemi","Vaasa","Hamina"],0),
+q("Mikä kaupunki on tunnettu Näsinneulasta?",["Tampere","Turku","Oulu","Lappeenranta"],0),
+q("Mikä kaupunki sijaitsee Kainuussa?",["Kajaani","Espoo","Hanko","Rauma"],0),
+q("Mikä kaupunki on Ahvenanmaan pääkaupunki?",["Maarianhamina","Rovaniemi","Joensuu","Kokkola"],0),
+q("Mikä kaupunki tunnetaan vanhasta puutalokaupungistaan ja pitsistä?",["Rauma","Vantaa","Kouvola","Iisalmi"],0),
+q("Mikä kaupunki sijaitsee Lapissa ja on joulupukin kotikaupunki?",["Rovaniemi","Helsinki","Turku","Kotka"],0),
+q("Mikä kaupunki sijaitsee Pohjanmaan rannikolla?",["Vaasa","Mikkeli","Lappeenranta","Hyvinkää"],0),
+q("Mikä kaupunki tunnetaan Suomen itärajalla sijaitsevasta linnastaan?",["Lappeenranta","Pori","Salo","Hanko"],0),
+q("Mikä kaupunki sijaitsee Keski-Suomessa?",["Jyväskylä","Kemi","Kotka","Porvoo"],0),
+q("Mikä kaupunki tunnetaan Porvoon vanhasta kaupungista?",["Porvoo","Oulu","Kouvola","Kauhava"],0),
+q("Mikä kaupunki on Suomen toiseksi suurin asukasluvultaan?",["Espoo","Hanko","Kemi","Iisalmi"],0),
+q("Mikä kaupunki on tunnettu satamastaan ja merellisestä sijainnistaan Suomenlahdella?",["Kotka","Sodankylä","Ähtäri","Keuruu"],0),
+q("Mikä kaupunki sijaitsee Pohjois-Karjalassa?",["Joensuu","Lahti","Salo","Rauma"],0),
+q("Mikä kaupunki sijaitsee Kymenlaaksossa?",["Kouvola","Oulu","Rovaniemi","Tampere"],0),
+q("Mikä kaupunki tunnetaan Fiskarsin ruukkialueen läheisyydestä?",["Raasepori","Kuopio","Kajaani","Kemi"],0),
+q("Mikä kaupunki sijaitsee Etelä-Savossa?",["Mikkeli","Vaasa","Helsinki","Tornio"],0),
+q("Mikä kaupunki sijaitsee Suomen länsirannikolla ja on tunnettu Hietasaaresta?",["Oulu","Lappeenranta","Joensuu","Kajaani"],0)
+],
 
- ["Mikä eläin vetää joulupukin rekeä?",["Hevonen","Poro","Koira","Hirvi"],1],
+christmas: [
+q("Mikä juhla on 24. joulukuuta?",["Jouluaatto","Uudenvuodenaatto","Loppiainen","Vappu"],0),
+q("Mitä joulukuuseen yleensä ripustetaan?",["Koristeita","Koulukirjoja","Sateenvarjoja","Kengät"],0),
+q("Kuka tuo tarinoissa joululahjoja?",["Joulupukki","Pääsiäispupu","Hammaskeiju","Muumipeikko"],0),
+q("Mikä eläin vetää joulupukin rekeä tarinoissa?",["Poro","Leijona","Pingviini","Kissa"],0),
+q("Mikä lämmin juoma on suosittu jouluna?",["Glögi","Jäätee","Limonadi","Smoothie"],0),
+q("Mikä on perinteinen joulun leivonnainen?",["Piparkakku","Munkki","Runebergintorttu","Laskiaispulla"],0),
+q("Minkä värinen on usein joulupukin asu?",["Punainen","Sininen","Vihreä","Violetti"],0),
+q("Mikä kasvi on suosittu joulukukka?",["Joulutähti","Auringonkukka","Tulppaani","Orkidea"],0),
+q("Mikä päivä on joulupäivä?",["25. joulukuuta","24. joulukuuta","31. joulukuuta","6. tammikuuta"],0),
+q("Mitä jouluna usein koristellaan valoilla?",["Joulukuusi","Polkupyörä","Koulutaulu","Jääkaappi"],0)
+],
 
- ["Mitä joulukuuseen yleensä ripustetaan?",["Koristeita","Koulukirjoja","Kenkiä","Lautasia"],0],
-
- ["Mikä on perinteinen suomalainen jouluruoka?",["Joulukinkku","Pizza","Sushi","Taco"],0],
-
- ["Minkä värinen joulupukin asu yleensä on?",["Sininen","Vihreä","Punainen","Keltainen"],2],
-
- ["Mikä punainen kukka liittyy jouluun?",["Tulppaani","Joulutähti","Auringonkukka","Orkidea"],1],
-
- ["Mitä joulupukki usein sanoo?",["Ho ho hoo!","Hei hei!","Hyvää huomenta!","Näkemiin!"],0],
-
- // 12 UUTTA KYSYMYSTÄ
-
- ["Mikä päivä on joulupäivä?",["23. joulukuuta","24. joulukuuta","25. joulukuuta","26. joulukuuta"],2],
-
- ["Mitä joulukalenterista avataan joka päivä joulukuussa?",["Ovi tai luukku","Ikkuna","Laatikko","Kirja"],0],
-
- ["Mikä kasvi on tunnettu joulukoristeena ja sillä on punaisia marjoja?",["Kielo","Orjanlaakeri","Voikukka","Apila"],1],
-
- ["Mitä joulusaunassa yleensä tehdään?",["Saunotaan","Leivotaan","Lauletaan oopperaa","Luistellaan"],0],
-
- ["Mikä on joulun tunnettu makeinen?",["Suklaakonvehti","Suolakurkkku","Popcorn","Perunalastu"],0],
-
- ["Minkä muotoinen piparkakku usein on?",["Tähtimäinen tai sydämenmuotoinen","Kolmionmuotoinen aina","Ympyränmuotoinen aina","Neliö ilman koristeita"],0],
-
- ["Mikä on joulun ajan tunnettu leivonnainen Suomessa?",["Joulutorttu","Munkki","Korvapuusti","Bagel"],0],
-
- ["Mitä joulukuusen latvaan usein laitetaan?",["Tähti","Kenkä","Pallo","Kello"],0],
-
- ["Mikä on joulua edeltävä juhla-aika?",["Adventti","Pääsiäinen","Vappu","Juhannus"],0],
-
- ["Mikä poro on erityisen kuuluisa joulupukin tarinoissa?",["Petteri Punakuono","Rudolf Hirvi","Mauri Poro","Pekka Poro"],0],
-
- ["Mikä on joulun tunnettu juoma Suomessa?",["Glögi","Limonadi","Vesi","Jäätee"],0],
-
- ["Mitä jouluna usein lauletaan?",["Joululauluja","Kesälauluja","Urheilulauluja","Kehtolauluja"],0]
-
-];
-
-// =====================================
-// RUOTSIKYSYMYKSET – 20 KAPPALETTA
-// =====================================
-
-const swedenQuestions = [
-
- ["Mikä on Ruotsin pääkaupunki?",["Oslo","Tukholma","Helsinki","Göteborg"],1],
-
- ["Minkä värinen Ruotsin lipun tausta on?",["Punainen","Sininen","Vihreä","Valkoinen"],1],
-
- ["Minkä värinen risti Ruotsin lipussa on?",["Keltainen","Musta","Punainen","Valkoinen"],0],
-
- ["Mikä on Ruotsin virallinen kieli?",["Norja","Tanska","Ruotsi","Suomi"],2],
-
- ["Mikä valuutta Ruotsissa on käytössä?",["Euro","Kruunu","Dollari","Punta"],1],
-
- ["Mikä on Ruotsin suurin kaupunki?",["Malmö","Uppsala","Tukholma","Kiruna"],2],
-
- ["Mikä on Ruotsin kansallispäivä?",["6. kesäkuuta","1. toukokuuta","24. joulukuuta","1. tammikuuta"],0],
-
- ["Mikä on Ruotsin tunnettu automerkki?",["Volvo","Ferrari","Toyota","Tesla"],0],
-
- ["Mikä on Ruotsin suurin järvi?",["Vättern","Vänern","Saimaa","Mälaren"],1],
-
- ["Mikä meri sijaitsee Ruotsin itäpuolella?",["Välimeri","Itämeri","Pohjanmeri","Mustameri"],1],
-
- ["Mikä on Ruotsin kuninkaan nimi?",["Kaarle XVI Kustaa","Kaarle XII","Erik XIV","Oskar II"],0],
-
- ["Mikä on Ruotsin parlamentin nimi?",["Eduskunta","Riksdag","Storting","Folketing"],1],
-
- ["Mikä naapurimaa sijaitsee Ruotsin länsipuolella?",["Norja","Saksa","Puola","Tanska"],0],
-
- ["Mikä naapurimaa sijaitsee Ruotsin itäpuolella?",["Tanska","Suomi","Islanti","Viro"],1],
-
- ["Mikä on Ruotsin toiseksi suurin kaupunki?",["Lund","Umeå","Göteborg","Örebro"],2],
-
- ["Mikä eläin on yleinen Ruotsin metsissä?",["Leijona","Hirvi","Kameli","Panda"],1],
-
- ["Mikä on Ruotsin kuuluisa jäästä rakennettu hotelli?",["Icehotel","Snow Palace","Frozen House","Ice Castle"],0],
-
- ["Mikä on Ruotsin lipun muoto?",["Neliö","Suorakulmio","Ympyrä","Kolmio"],1],
-
- ["Mikä on Ruotsin pohjoisin lääni?",["Skåne","Dalarna","Stockholm","Norrbotten"],3],
-
- ["Mikä on tunnettu ruotsalainen huonekaluyritys?",["IKEA","Nintendo","Samsung","Adidas"],0]
-
-];
-
-// =====================================
-// PELIN TOIMINNOT
-// =====================================
+sweden: [
+q("Mikä on Ruotsin pääkaupunki?",["Tukholma","Oslo","Helsinki","Kööpenhamina"],0),
+q("Minkä värinen on Ruotsin lipun risti?",["Keltainen","Punainen","Vihreä","Musta"],0),
+q("Mikä on Ruotsin rahayksikkö?",["Kruunu","Euro","Punta","Dollari"],0),
+q("Mikä meri sijaitsee Ruotsin ja Suomen välissä?",["Itämeri","Välimeri","Punainenmeri","Karibianmeri"],0),
+q("Mikä on Ruotsin virallinen kieli?",["Ruotsi","Suomi","Norja","Tanska"],0),
+q("Mikä tunnettu ruotsalainen huonekaluyritys on olemassa?",["IKEA","Nokia","Fazer","Marimekko"],0),
+q("Mikä on Ruotsin suurin järvi?",["Vänern","Saimaa","Vättern","Mälaren"],0),
+q("Mikä on Ruotsin kansallispäivä?",["6. kesäkuuta","6. joulukuuta","1. toukokuuta","24. joulukuuta"],0),
+q("Mikä näistä on ruotsalainen kaupunki?",["Göteborg","Tampere","Oulu","Turku"],0),
+q("Mikä on Ruotsin hallitsijan arvonimi?",["Kuningas","Presidentti","Pääministeri","Keisari"],0)
+]
+};
 
 let player = "";
-let gameName = "";
-let questions = [];
+let currentQuestions = [];
 let questionIndex = 0;
-let correctAnswers = 0;
+let score = 0;
 let answered = false;
 
-function hideAll() {
-  ["startScreen","menu","game","finished"].forEach(id => {
-    document.getElementById(id).classList.add("hidden");
-  });
+function show(id) {
+  ["start","menu","quiz","end"].forEach(x =>
+    document.getElementById(x).classList.toggle("hidden", x !== id)
+  );
 }
 
 function startGame() {
+  player = document.getElementById("playerName").value.trim() || "Pelaaja";
+  document.getElementById("welcome").textContent = "Tervetuloa pelaamaan, " + player + "!";
+    show("menu");
+}
 
-  gameName = document.getElementById("gameName").value.trim();
-  player = document.getElementById("playerName").value.trim();
+function openFinland() {
+  document.getElementById("mainCategories").classList.add("hidden");
+  document.getElementById("finlandCategories").classList.remove("hidden");
+}
 
-  if (!gameName || !player) {
-    alert("Kirjoita ensin pelin nimi ja pelaajan nimi!");
-    return;
-  }
-
-  document.getElementById("gameTitle").textContent = gameName;
-
-  document.getElementById("welcome").textContent =
-    "Tervetuloa pelaamaan, " + player + "!";
-
-  hideAll();
-
-  document.getElementById("menu").classList.remove("hidden");
-
-  updateTimer();
+function closeFinland() {
+  document.getElementById("finlandCategories").classList.add("hidden");
+  document.getElementById("mainCategories").classList.remove("hidden");
 }
 
 function chooseCategory(category) {
-
-  if (category === "general") {
-    questions = generalQuestions;
-  }
-
-  if (category === "christmas") {
-    questions = christmasQuestions;
-  }
-
-  if (category === "sweden") {
-    questions = swedenQuestions;
-  }
-
-  const titles = {
-    general: "🌍 Peruskysymykset",
-    christmas: "🎄 JOULUSPECIAL",
+  const categoryNames = {
+    general: "🌍 Yleinen tietovisa",
+    finland: "🇫🇮 Suomalaiset peruskysymykset",
+    food: "🍲 Suomalaiset ruoat",
+    schoolfood: "🏫 Kouluruoat",
+    towns: "📍 Suomen paikkakunnat",
+    christmas: "🎄 Joulukategoria",
     sweden: "🇸🇪 Ruotsin värit"
   };
 
+  currentQuestions = [...questions[category]];
+
   questionIndex = 0;
-  correctAnswers = 0;
-
-  document.getElementById("categoryTitle").textContent =
-    titles[category];
-
-  hideAll();
-
-  document.getElementById("game").classList.remove("hidden");
-
-  showQuestion();
-}
-
-function showQuestion() {
-
+  score = 0;
   answered = false;
 
-  const q = questions[questionIndex];
+  document.getElementById("quizCategory").textContent =
+    categoryNames[category];
+
+  show("quiz");
+  displayQuestion();
+}
+
+function displayQuestion() {
+  answered = false;
+
+  const current = currentQuestions[questionIndex];
 
   document.getElementById("progress").textContent =
     "Kysymys " + (questionIndex + 1) +
-    " / " + questions.length;
+    " / " + currentQuestions.length;
 
-  document.getElementById("question").textContent = q[0];
+  document.getElementById("question").textContent =
+    current.question;
 
   document.getElementById("feedback").textContent = "";
 
   document.getElementById("nextButton").classList.add("hidden");
 
-  const area = document.getElementById("answerArea");
+  const answers = document.getElementById("answers");
+  answers.innerHTML = "";
 
-  area.innerHTML = "";
-
-  q[1].forEach((answer, index) => {
-
+  current.options.forEach((option, index) => {
     const button = document.createElement("button");
 
     button.className = "answer";
-    button.textContent = answer;
+    button.textContent = option;
 
     button.onclick = () => checkAnswer(index, button);
 
-    area.appendChild(button);
-
+    answers.appendChild(button);
   });
-
 }
 
-function checkAnswer(index, button) {
-
+function checkAnswer(selected, button) {
   if (answered) return;
 
-  const correct = questions[questionIndex][2];
+  const current = currentQuestions[questionIndex];
+  const feedback = document.getElementById("feedback");
 
-  if (index === correct) {
-
+  if (selected === current.correct) {
     answered = true;
-    correctAnswers++;
+    score++;
 
-    button.style.background = "#36d66b";
-    button.style.color = "#073b18";
+    button.classList.add("correct");
 
-    document.getElementById("feedback").textContent =
-      "🟢 OIKEIN! Hienoa!";
+    feedback.textContent = "✅ Oikein! Hienosti tehty!";
+
+    document.querySelectorAll(".answer").forEach(answer => {
+      answer.disabled = true;
+    });
 
     document.getElementById("nextButton").classList.remove("hidden");
 
-    document.querySelectorAll(".answer").forEach(b => {
-      b.disabled = true;
-    });
-
   } else {
-
-    button.style.background = "#ed4b4b";
-    button.style.color = "white";
+    button.classList.add("wrong");
     button.disabled = true;
 
-    document.getElementById("feedback").textContent =
-      "🔴 VÄÄRIN! Yritä uudelleen.";
-
+    feedback.textContent = "❌ Väärin! Yritä vielä uudelleen.";
   }
-
 }
 
 function nextQuestion() {
-
   questionIndex++;
 
-  if (questionIndex >= questions.length) {
+  if (questionIndex < currentQuestions.length) {
+    displayQuestion();
+  } else {
+    finishGame();
+  }
+}
 
-    hideAll();
+function finishGame() {
+  show("end");
 
-    document.getElementById("finished").classList.remove("hidden");
+  document.getElementById("finalScore").textContent =
+    player + ", sait " + score + " / " +
+    currentQuestions.length + " pistettä! 🏆";
+}
 
-    document.getElementById("result").textContent =
-      "Hyvä peli, " + player + "!";
+function backToMenu() {
+  show("menu");
 
-    document.getElementById("score").textContent =
-      "Sait oikein " + correctAnswers +
-      " / " + questions.length + " kysymystä.";
+  document.getElementById("mainCategories").classList.remove("hidden");
+  document.getElementById("finlandCategories").classList.add("hidden");
+}
 
+function updateCountdown() {
+  const target = new Date("2026-12-19T09:00:00+02:00");
+  const now = new Date();
+
+  const difference = target - now;
+
+  const countdown = document.getElementById("countdown");
+
+  if (difference <= 0) {
+    countdown.textContent = "🎉 Määräaika on saavutettu!";
     return;
   }
 
-  showQuestion();
+  const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
 
+  countdown.textContent =
+    days + " pv " +
+    hours + " h " +
+    minutes + " min " +
+    seconds + " s";
 }
 
-function backMenu() {
-
-  hideAll();
-
-  document.getElementById("menu").classList.remove("hidden");
-
-}
-
-// =====================================
-// AJASTIN
-// =====================================
-
-const deadline = new Date("2026-12-16T17:50:00+02:00");
-
-let timerInterval = null;
-
-function updateTimer() {
-
-  const timer = document.getElementById("timer");
-
-  function tick() {
-
-    const difference = deadline - new Date();
-
-    if (difference <= 0) {
-
-      timer.textContent = "⏰ Aika on tullut!";
-
-      clearInterval(timerInterval);
-
-      return;
-    }
-
-    const days = Math.floor(difference / 86400000);
-
-    const hours = Math.floor(
-      (difference % 86400000) / 3600000
-    );
-
-    const minutes = Math.floor(
-      (difference % 3600000) / 60000
-    );
-
-    const seconds = Math.floor(
-      (difference % 60000) / 1000
-    );
-
-    timer.textContent =
-      "⏳ Aikaa jäljellä: " +
-      days + " pv " +
-      hours + " h " +
-      minutes + " min " +
-      seconds + " s";
-
-  }
-
-  tick();
-
-  if (timerInterval) {
-    clearInterval(timerInterval);
-  }
-
-  timerInterval = setInterval(tick, 1000);
-
-}
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 </script>
-
 </body>
 </html>
