@@ -425,7 +425,6 @@ function nextFiksuQuestion(){
   }
  },1000);
 }
-
 function submitFiksu(){
  if(fiksuLocked)return;
 
@@ -449,9 +448,12 @@ function submitFiksu(){
    const roll=Math.random();
 
    if(roll<1/1000000){
-    points=50+Math.floor(Math.random()*51);
+    points=100+Math.floor(Math.random()*401);
     rarity="💎 JÄTTIPOTTI!";
-   }else if(roll<0.20){
+   }else if(roll<0.05){
+    points=50+Math.floor(Math.random()*51);
+    rarity="🔥 EPIC!";
+   }else if(roll<0.25){
     points=20+Math.floor(Math.random()*31);
     rarity="⭐ RARE!";
    }else{
@@ -460,6 +462,14 @@ function submitFiksu(){
    }
   }
 
+  fiksuScore+=points;
+  document.getElementById("fiksuScore").textContent=fiksuScore;
+
+  finishFiksu("Oikein: "+found+"! "+rarity+" Sait "+points+" pistettä!");
+ }else{
+  finishFiksu("Vastausta ei löytynyt listalta. Saat 0 pistettä.");
+ }
+}
   fiksuScore+=points;
   document.getElementById("fiksuScore").textContent=fiksuScore;
 
