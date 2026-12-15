@@ -425,24 +425,47 @@ function nextFiksuQuestion(){
   }
  },1000);
 }
+
 function submitFiksu(){
  if(fiksuLocked)return;
+
  const answer=normalize(document.getElementById("fiksuAnswer").value);
- if(!answer){document.getElementById("fiksuFeedback").textContent="Kirjoita ensin vastaus!";return;}
+
+ if(!answer){
+  document.getElementById("fiksuFeedback").textContent="Kirjoita ensin vastaus!";
+  return;
+ }
+
  const found=currentFiksuList.find(x=>normalize(x)===answer);
+
  if(found){
-  let points,rarity;
+  let points;
+  let rarity;
+
   if(normalize(found)==="leotonttu"){
-   points=100;rarity="SALAINEN LEOTONTTU!";
+   points=100;
+   rarity="🌟 SALAINEN LEOTONTTU!";
   }else{
    const roll=Math.random();
-   if(roll<1/1000000){points=50+Math.floor(Math.random()*51);rarity="JÄTTIPOTTI!";}
-   else if(roll<0.20){points=20+Math.floor(Math.random()*31);rarity="RARE!";}
-   else{points=Math.floor(Math.random()*21);rarity="COMMON";}
+
+   if(roll<1/1000000){
+    points=50+Math.floor(Math.random()*51);
+    rarity="💎 JÄTTIPOTTI!";
+   }else if(roll<0.20){
+    points=20+Math.floor(Math.random()*31);
+    rarity="⭐ RARE!";
+   }else{
+    points=Math.floor(Math.random()*21);
+    rarity="COMMON";
+   }
   }
+
   fiksuScore+=points;
   document.getElementById("fiksuScore").textContent=fiksuScore;
-  finishFiksu("Oikein: "+found+"! "+rarity+" +"+points+" pistettä.");
+
+  finishFiksu(
+   "Oikein: "+found+"! "+rarity+" Sait "+points+" pistettä!"
+  );
  }else{
   finishFiksu("Vastausta ei löytynyt listalta. Saat 0 pistettä.");
  }
