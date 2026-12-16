@@ -922,7 +922,30 @@ if (savedName) $("playerName").value = savedName;
 createSnow();
 updateGift();
 setInterval(updateGift,30000);
+// KATEGORIAPAINIKKEIDEN KORJAUS
 
+const categoryNames = {
+  yleistieto: "🧠 Yleistieto",
+  joulu: "🎄 Joulu",
+  finland: "🇫🇮 Suomi ja suomalaisuus",
+  food: "🍽️ Suomalaiset ruoat",
+  schoolfood: "🥣 Kouluruoat",
+  towns: "🏘️ Kaupungit ja kunnat",
+  schoolsubjects: "📚 Kouluaineet",
+  sweden: "🇸🇪 Ruotsin värit",
+  animals: "🐾 Eläimet"
+};
+
+document.querySelectorAll("#categoryButtons button").forEach(button => {
+  button.addEventListener("click", () => {
+    const click = button.getAttribute("onclick");
+    const match = click && click.match(/startQuiz\('([^']+)'\)/);
+
+    if (match) {
+      startQuiz(match[1]);
+    }
+  });
+});
 </script>
 </body>
 </html>
