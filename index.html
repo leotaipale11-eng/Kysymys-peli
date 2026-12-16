@@ -653,14 +653,14 @@ const fiksuLists = {
     "Niko Saarinen","Pongfinity","Justimusfilms","Deata",
     "NikojaSanttu","Tume","Paula Vesala","Jaakko Parkkali",
     "Ella ja Helmi","Eeddspeaks","Kakkuh","Mansikkka",
-    "Sita Salminen","MrBeast","PewDiePie"
+    "Sita Salminen","MrBeast","PewDiePie","leotonttu","satusetä","paqpa","eskolive"
   ],
   Ruoat:[
     "Pizza","Makaronilaatikko","Lohikeitto","Karjalanpiirakka",
     "Ruisleipä","Pannukakku","Lihapullat","Perunamuusi",
     "Lasagne","Hampurilainen","Sushi","Taco","Pasta",
     "Hernekeitto","Mustikkapiirakka","Pinaattiletut",
-    "Kalapuikot","Jauhelihakastike","Puuro","Pulla"
+    "Kalapuikot","Jauhelihakastike","Puuro","Pulla","mannapuuro","riisipuuro","kaurapuuro"
   ],
   Paikkakunnat:[
     "Oulu","Helsinki","Tampere","Turku","Kemi","Keminmaa",
@@ -668,7 +668,7 @@ const fiksuLists = {
     "Vaasa","Joensuu","Kajaani","Kotka","Porvoo",
     "Naantali","Hanko","Savonlinna","Espoo","Vantaa",
     "Kouvola","Lappeenranta","Seinäjoki","Mikkeli",
-    "Iisalmi","Tornio","Kokkola","Rauma","Salo"
+    "Iisalmi","Tornio","Kokkola","Rauma","Salo","lammi","kuusamo"
   ],
   Kalat:[
     "Ahven","Hauki","Lohi","Siika","Muikku","Kuha",
@@ -680,13 +680,13 @@ const fiksuLists = {
     "Rengas","Moottori","Jarru","Ohjauspyörä","Vaihteisto",
     "Akku","Pakoputki","Tuulilasi","Ajovalo","Takavalo",
     "Peili","Istuimet","Kytkin","Jäähdytin","Laturi",
-    "Sulake","Ovi","Konepelti","Puskuri","Poljin"
+    "Sulake","Ovi","Konepelti","Puskuri","Poljin","turvavyö"
   ]
 };
 
 let fiksuRound = 0;
 let fiksuPoints = 0;
-let fiksuTime = 15;
+let fiksuTime = 25;
 let fiksuTimer = null;
 let fiksuCat = "";
 let fiksuActive = false;
@@ -711,7 +711,7 @@ function newFiksuQuestion() {
 
   fiksuRound++;
   fiksuActive = true;
-  fiksuTime = 15;
+  fiksuTime = 25;
 
   const cats = Object.keys(fiksuLists);
   fiksuCat = cats[Math.floor(Math.random()*cats.length)];
