@@ -73,7 +73,7 @@ footer{padding:20px;color:#ffe8ad;font-size:13px}
 </section>
 
 <section id="menuScreen" class="hidden">
- <div id="ultraCountdown" style="
+, <div id="ultraCountdown" style="
   background:linear-gradient(135deg,#064e3b,#166534);
   color:white;
   padding:20px;
@@ -87,7 +87,7 @@ footer{padding:20px;color:#ffe8ad;font-size:13px}
   <h3>Julkaisu 21.12.2026 klo 00:00</h3>
   <h1 id="ultraTimer">Ladataan ajastinta...</h1>
   <p>🎄 Sekunnit tikittävät kohti julkaisua! 🎄</p>
- </div>
+ </div> ,
   <h2>🎄 PÄÄVALIKKO</h2>
   <p id="welcomeText"></p>
   <div class="stats">
@@ -961,6 +961,28 @@ document.querySelectorAll("#categoryButtons button").forEach(button => {
     }
   });
 });
+  function updateUltraTimer() {
+  const target = new Date("2026-12-21T00:00:00+02:00").getTime();
+  const now = Date.now();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    document.getElementById("ultraTimer").textContent =
+      "🎉 KOULUN ULTRA ON JULKAISTU! 🎉";
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("ultraTimer").textContent =
+    `${days} pv ${hours} h ${minutes} min ${seconds} s`;
+}
+
+updateUltraTimer();
+setInterval(updateUltraTimer, 1000);
 </script>
 </body>
 </html>
