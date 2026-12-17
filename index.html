@@ -73,7 +73,10 @@ footer{padding:20px;color:#ffe8ad;font-size:13px}
 </section>
 
 <section id="menuScreen" class="hidden">
-, <div id="ultraCountdown" style="
+, <button onclick="showAchievements()">
+🏆 SAAVUTUKSET
+</button>
+  <div id="ultraCountdown" style="
   background:linear-gradient(135deg,#064e3b,#166534);
   color:white;
   padding:20px;
@@ -180,7 +183,12 @@ footer{padding:20px;color:#ffe8ad;font-size:13px}
 </main>
 
 <footer>🎄 TIETOVISA – Joulupäivitys 2026 🎄</footer>
-
+<div id="achievementScreen" style="display:none;text-align:center;padding:20px">
+  <h1>🏆 SAAVUTUKSET</h1>
+  <p>Avaa saavutuksia pelaamalla!</p>
+  <div id="achievementList"></div>
+  <button onclick="backToMenu()">⬅️ TAKAISIN</button>
+</div>
 <script>
 function Q(q,a,b,c,d,n=0){
   return {q,a:[a,b,c,d],c:n};
@@ -546,7 +554,8 @@ function startQuiz(category) {
   showScreen("quizScreen");
   showQuestion();
 }
-
+if (category === "joulu") unlockAchievement("christmas");
+if (category === "animals") unlockAchievement("animals");
 function showQuestion() {
   answered = false;
   const q = currentQuestions[questionIndex];
@@ -617,7 +626,14 @@ function finishQuiz() {
     " pistettä. Yhteispisteesi ovat nyt "+data.points+"!";
   showScreen("resultScreen");
 }
+let achievementGames = Number(localStorage.getItem("achievementGames") || 0) + 1;
+localStorage.setItem("achievementGames", achievementGames);
 
+unlockAchievement("firstGame");
+
+if (achievementGames >= 50) {
+  unlockAchievement("fiftyGames");
+}
 function backToMenu() {
   clearInterval(fiksuTimer);
   showScreen("menuScreen");
@@ -983,6 +999,61 @@ document.querySelectorAll("#categoryButtons button").forEach(button => {
 
 updateUltraTimer();
 setInterval(updateUltraTimer, 1000);
+// 🏆 TIETOVISAN SAAVUTUKSET
+
+const achievementData = {
+  firstGame: ["🎮 Aloittelija", "Pelaa ensimmäinen peli"],
+  tenCorrect: ["🧠 Tietonero", "Vastaa 10 kysymykseen oikein"],
+  streakFive: ["🔥 Putkimestari", "Vastaa 5 kysymykseen oikein putkeen"],
+  christmas: ["🎄 Joulumestari", "Pelaa joulukategoria"],
+  hundredPoints: ["💯 Satasen kerho", "Kerää 100 pistettä"],
+  thousandPoints: ["👑 Ultra-pelaaja", "Kerää 1000 pistettä"],
+  animals: ["🐾 Eläinasiantuntija", "Pelaa eläinkategoria"],
+  fiftyGames: ["🏆 Legendaarinen", "Pelaa 50 peliä"]
+};
+
+function getAchievements() {
+  return JSON.parse(localStorage.getItem("myAchievements") || "[]");
+}
+
+function unlockAchievement(id) {
+  let unlocked = getAchievements();
+
+  if (!unlocked.includes(id)) {
+    unlocked.push(id);
+    localStorage.setItem("myAchievements", JSON.stringify(unlocked));
+
+    alert("🏆 SAAVUTUS AVATTU!\n\n" + achievementData[id][0]);
+  }
+}
+
+function showAchievements() {
+  showScreen("achievementScreen");
+
+  let unlocked = getAchievements();
+  let html = "";
+
+  for (let id in achievementData) {
+    let a = achievementData[id];
+
+    html += `
+      <div style="
+        background:${unlocked.includes(id) ? '#166534' : '#333'};
+        color:white;
+        padding:15px;
+        margin:10px;
+        border:2px solid gold;
+        border-radius:15px;
+      ">
+        <h3>${a[0]}</h3>
+        <p>${a[1]}</p>
+        <b>${unlocked.includes(id) ? '✅ AVATTU' : '🔒 LUKITTU'}</b>
+      </div>
+    `;
+  }
+
+  document.getElementById("achievementList").innerHTML = html;
+                          }
 </script>
 </body>
 </html>
