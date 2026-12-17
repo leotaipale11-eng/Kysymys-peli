@@ -412,7 +412,15 @@ if(player){$("playerName").value=player;showScreen("menu");refresh()}else showSc
     <button id="rs-next" hidden>Seuraava kysymys</button>
     <button id="rs-close">Sulje visa</button>
   </div>
-<script>
+<p id="rs-total"></p>
+  <button id="rs-demo-xp">Lisää 100 XP (testaus)</button>
+  <p style="font-size:12px;color:#ddd">
+    Testauspainikkeella voit kokeilla Season Passin avauksia.
+    Kun yhdistät tämän pelin oikeaan XP-järjestelmään, voit poistaa painikkeen.
+  </p>
+</section>
+  
+  <script>
 (() => {
   const categories = [
     {
