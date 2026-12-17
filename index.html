@@ -39,10 +39,10 @@ input{padding:12px;border-radius:10px;font-size:17px}
 <div id="menu" class="screen"><div class="panel">
 <h2 id="welcome"></h2><p>⭐ Pisteet: <b id="totalPoints">0</b> | ⚡ XP: <b id="totalXP">0</b></p>
 <div class="grid">
-<button onclick="showScreen('quizMenu')">🧠 TIETOVISA</button>
+<button onclick="showScreen('quizMenu')">🧠 TIETOVISAT</button>
 <button onclick="showScreen('fiksu')">⚡ FIKSU TESTI</button>
 <button onclick="showScreen('pass')">🎫 SEASON PASS</button>
-<button onclick="showScreen('portal')">♾️ PISTEPORTAALI</button>
+<button onclick="showScreen('portal')">♾️ PISTEPORTAALI <span class="new">NEW</span></button>
 <button onclick="showScreen('newyear')">🎆 UUSI VUOSI <span class="new">NEW</span></button>
 <button onclick="showAchievements()">🏆 SAAVUTUKSET</button>
 <button onclick="showScreen('gift')">🎁 JOULULAHJA</button>
@@ -389,7 +389,7 @@ if(player){$("playerName").value=player;showScreen("menu");refresh()}else showSc
 </style>
 
 <section id="russia-season">
-  <h2>🇷🇺 SEASON 1 – VENÄJÄ</h2>
+  <h2>🇷🇺 SEASON 1 – VEN*JÄ</h2>
   <p>Suorita tasoja ja avaa viisi Venäjä-aiheista kysymyskategoriaa!</p>
 
   <div class="rs-category">
@@ -424,7 +424,7 @@ if(player){$("playerName").value=player;showScreen("menu");refresh()}else showSc
 (() => {
   const categories = [
     {
-      id:"geo", name:"🇷🇺 Venäjän maantieto", level:1,
+      id:"geo", name:"🇷🇺 Ven*jän maantieto", level:1,
       questions:[
         ["Mikä on Venäjän pääkaupunki?","Moskova"],
         ["Mikä on Venäjän suurin järvi pinta-alaltaan?","Kaspianmeri"],
@@ -454,7 +454,7 @@ if(player){$("playerName").value=player;showScreen("menu");refresh()}else showSc
       ]
     },
     {
-      id:"cities", name:"🏙️ Venäjän kaupungit", level:10,
+      id:"cities", name:"🏙️ Ven*jän kaupungit", level:10,
       questions:[
         ["Mikä on Venäjän pääkaupunki?","Moskova"],
         ["Mikä kaupunki tunnetaan Eremitaašista?","Pietari"],
@@ -484,7 +484,7 @@ if(player){$("playerName").value=player;showScreen("menu");refresh()}else showSc
       ]
     },
     {
-      id:"food", name:"🍲 Venäläinen ruoka", level:20,
+      id:"food", name:"🍲 Ven*läinen ruoka", level:20,
       questions:[
         ["Mikä on punajuurikeitto?","Borssikeitto"],
         ["Mikä ruoka on venäläinen täytetty taikinanyytti?","Pelmeni"],
@@ -514,7 +514,7 @@ if(player){$("playerName").value=player;showScreen("menu");refresh()}else showSc
       ]
     },
     {
-      id:"culture", name:"🏛️ Venäjän historia ja kulttuuri", level:30,
+      id:"culture", name:"🏛️ Ven*jän historia ja kulttuuri", level:30,
       questions:[
         ["Mikä oli Venäjän keisarikunnan viimeinen hallitsija?","Nikolai II"],
         ["Minä vuonna Neuvostoliitto perustettiin?","1922"],
@@ -544,7 +544,7 @@ if(player){$("playerName").value=player;showScreen("menu");refresh()}else showSc
       ]
     },
     {
-      id:"world", name:"🌍 Venäjä maailmassa", level:40,
+      id:"world", name:"🌍 Ven*jä maailmassa", level:40,
       questions:[
         ["Mihin kansainväliseen järjestöön Venäjä kuuluu?","YK"],
         ["Mikä on Venäjän aikavyöhykkeiden määrä?","11"],
