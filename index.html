@@ -338,5 +338,409 @@ function firework(){let f=document.createElement("div");f.className="firework";f
 buildCategories();createSnow();setInterval(firework,7000);setInterval(updateUltraTimer,1000);updateUltraTimer();
 if(player){$("playerName").value=player;showScreen("menu");refresh()}else showScreen("login");
 </script>
+<style>
+#russia-season {
+  background: linear-gradient(145deg,#171d35,#26345a);
+  color: white;
+  padding: 18px;
+  margin: 20px auto;
+  border: 2px solid #d5b75b;
+  border-radius: 16px;
+  max-width: 850px;
+  font-family: Arial, sans-serif;
+}
+#russia-season h2 { color:#ffe28a; }
+#russia-season button {
+  background:#d5b75b;
+  color:#171d35;
+  border:0;
+  border-radius:9px;
+  padding:10px 14px;
+  margin:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+#russia-season button:disabled {
+  background:#777;
+  color:#ddd;
+  cursor:not-allowed;
+}
+#russia-season .rs-category {
+  background:#ffffff14;
+  border:1px solid #ffffff35;
+  padding:12px;
+  margin:9px 0;
+  border-radius:10px;
+}
+#russia-season .rs-question {
+  font-size:19px;
+  font-weight:bold;
+  margin:15px 0;
+}
+#russia-season .rs-answer {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#e8eaf3;
+  color:#17213a;
+  margin:7px 0;
+}
+#russia-season .rs-status { color:#ffe28a; }
+</style>
+
+<section id="russia-season">
+  <h2>🇷🇺 SEASON 1 – VENÄJÄ</h2>
+  <p>Suorita tasoja ja avaa viisi Venäjä-aiheista kysymyskategoriaa!</p>
+
+  <div class="rs-category">
+    <strong>Season Pass</strong>
+    <p id="rs-level">Taso 1</p>
+    <p id="rs-xp">0 XP</p>
+    <progress id="rs-progress" value="0" max="100" style="width:100%"></progress>
+    <p class="rs-status" id="rs-next">Seuraava taso: 100 XP</p>
+  </div>
+
+  <h3>🎁 Kategoriat</h3>
+  <div id="rs-categories"></div>
+
+  <div id="rs-quiz" class="rs-category" hidden>
+    <h3 id="rs-title">Venäjä-tietovisa</h3>
+    <p id="rs-counter"></p>
+    <div class="rs-question" id="rs-question"></div>
+    <div id="rs-answers"></div>
+    <p id="rs-feedback"></p>
+    <button id="rs-next" hidden>Seuraava kysymys</button>
+    <button id="rs-close">Sulje visa</button>
+  </div>
+
+  <p id="rs-total"></p>
+  <button id="rs-demo-xp">Lisää 100 XP (testaus)</button>
+  <p style="font-size:12px;color:#ddd">
+    Testauspainikkeella voit kokeilla Season Passin avauksia.
+    Kun yhdistät tämän pelin oikeaan XP-järjestelmään, voit poistaa painikkeen.
+  </p>
+</section>
+
+<script>
+(() => {
+  const categories = [
+    {
+      id:"geo", name:"🇷🇺 Venäjän maantieto", level:1,
+      questions:[
+        ["Mikä on Venäjän pääkaupunki?","Moskova"],
+        ["Mikä on Venäjän suurin järvi pinta-alaltaan?","Kaspianmeri"],
+        ["Mikä järvi on maailman syvin?","Baikaljärvi"],
+        ["Millä mantereilla Venäjä sijaitsee?","Euroopassa ja Aasiassa"],
+        ["Mikä on Venäjän virallinen kieli?","Venäjä"],
+        ["Mikä vuoristo erottaa Eurooppaa ja Aasiaa?","Uralvuoret"],
+        ["Mikä on Venäjän valuutta?","Rupla"],
+        ["Mikä meri sijaitsee Venäjän pohjoispuolella?","Jäämeri"],
+        ["Mikä on Venäjän suurin saari?","Sahalin"],
+        ["Mikä on Venäjän itäisin suuri niemimaa?","Kamtšatka"],
+        ["Mikä joki virtaa Moskovan läpi?","Moskva"],
+        ["Mikä on Venäjän eteläpuolella sijaitseva suuri sisämeri?","Kaspianmeri"],
+        ["Mikä kaupunki sijaitsee Suomenlahden rannalla?","Pietari"],
+        ["Mikä on Siperia?","Venäjän laaja Aasian puoleinen alue"],
+        ["Mikä on Venäjän pohjoispuolella?","Jäämeri"],
+        ["Mikä on Venäjän suurin kaupunki?","Moskova"],
+        ["Mikä on Baikaljärven lähialueen kuuluisa kaupunki?","Irkutsk"],
+        ["Mikä niemimaa tunnetaan tulivuoristaan?","Kamtšatka"],
+        ["Mikä on Venäjän eteläisin naapurimaa näistä?","Georgia"],
+        ["Mikä joki on yksi Euroopan pisimmistä?","Volga"],
+        ["Mikä kaupunki tunnetaan nimellä Vladivostok?","Venäjän Tyynenmeren satamakaupunki"],
+        ["Mikä meri sijaitsee Mustanmeren pohjoispuolella?","Asovanmeri"],
+        ["Mikä alue tunnetaan ikiroudastaan?","Siperia"],
+        ["Mihin valtamereen Venäjän itärannikko rajoittuu?","Tyyneenmereen"],
+        ["Mikä on Venäjän pinta-alaltaan suurin alue?","Sahan tasavalta"]
+      ]
+    },
+    {
+      id:"cities", name:"🏙️ Venäjän kaupungit", level:10,
+      questions:[
+        ["Mikä on Venäjän pääkaupunki?","Moskova"],
+        ["Mikä kaupunki tunnetaan Eremitaašista?","Pietari"],
+        ["Missä sijaitsee Punainen tori?","Moskovassa"],
+        ["Mikä kaupunki sijaitsee Baikaljärven lähellä?","Irkutsk"],
+        ["Mikä kaupunki on Tyynenmeren satama?","Vladivostok"],
+        ["Mikä kaupunki sijaitsee Volgan varrella?","Kazan"],
+        ["Mikä kaupunki tunnettiin aiemmin nimellä Gorki?","Nižni Novgorod"],
+        ["Mikä kaupunki tunnetaan Uralin suurena keskuksena?","Jekaterinburg"],
+        ["Mikä kaupunki on Siperian suuri keskus?","Novosibirsk"],
+        ["Mikä kaupunki sijaitsee Mustanmeren rannalla?","Sotši"],
+        ["Mikä kaupunki tunnetaan valkoisista öistään?","Pietari"],
+        ["Missä sijaitsee Kreml?","Moskovassa"],
+        ["Mikä kaupunki on Tatarstanin pääkaupunki?","Kazan"],
+        ["Mikä kaupunki sijaitsee lähellä Suomen rajaa?","Viipuri"],
+        ["Mikä kaupunki on Murmanskin alueen keskus?","Murmansk"],
+        ["Mikä kaupunki tunnetaan talviurheilusta ja vuoden 2014 talviolympialaisista?","Sotši"],
+        ["Mikä kaupunki sijaitsee Jenisein varrella?","Krasnojarsk"],
+        ["Mikä kaupunki on Baškortostanin pääkaupunki?","Ufa"],
+        ["Mikä kaupunki sijaitsee Donjoen varrella?","Rostov-na-Donu"],
+        ["Mikä kaupunki on Kaliningradin alueen keskus?","Kaliningrad"],
+        ["Mikä kaupunki tunnetaan suuresta metroverkostostaan?","Moskova"],
+        ["Mikä kaupunki sijaitsee Kuolan niemimaalla?","Murmansk"],
+        ["Mikä kaupunki on Siperian vanhoja historiallisia keskuksia?","Tobolsk"],
+        ["Mikä kaupunki sijaitsee lähellä Japania?","Vladivostok"],
+        ["Mikä kaupunki on Venäjän toiseksi suurin?","Pietari"]
+      ]
+    },
+    {
+      id:"food", name:"🍲 Venäläinen ruoka", level:20,
+      questions:[
+        ["Mikä on punajuurikeitto?","Borssikeitto"],
+        ["Mikä ruoka on venäläinen täytetty taikinanyytti?","Pelmeni"],
+        ["Mikä ruoka on pieniä täytettyjä piirakoita?","Pirozhki"],
+        ["Mikä on venäläinen tattaripuuro?","Grechka"],
+        ["Mistä blinit yleensä valmistetaan?","Taikinasta"],
+        ["Mikä on perinteinen hapanmaitotuote?","Kefir"],
+        ["Mikä on venäläinen kylmä keitto?","Okroška"],
+        ["Mikä on kaalista valmistettu keitto?","Štši"],
+        ["Mikä on venäläinen rahkasta tehty pannukakkumainen ruoka?","Syrniki"],
+        ["Mikä on suolattu tai hapatettu vihanneslisuke?","Hapankaali"],
+        ["Mitä pelmenien sisällä usein on?","Lihaa"],
+        ["Mikä on venäläinen hunajakakku?","Medovik"],
+        ["Mikä on venäläinen perunasalaatti?","Olivier-salaatti"],
+        ["Mikä juoma valmistetaan usein ruisleivästä?","Kvass"],
+        ["Mikä on venäläinen uunissa paistettu piirakka?","Kulebjaka"],
+        ["Mikä on venäläinen ohut lettu?","Blini"],
+        ["Mikä raaka-aine on borssissa tärkeä?","Punajuuri"],
+        ["Mikä on smetana?","Hapankerma"],
+        ["Mikä on venäläinen suolainen keitto, jossa voi olla suolakurkkua?","Solyanka"],
+        ["Mikä on venäläinen makea rahkapaistos?","Pasha"],
+        ["Mikä on venäläinen kaalisämpylä tai kaalipiiras?","Kaalipiirakka"],
+        ["Mikä on venäläinen tattarista valmistettu lisuke?","Grechka"],
+        ["Mitä blinien kanssa voidaan tarjoilla?","Hilloa"],
+        ["Mikä on venäläinen mausteinen piparkakku?","Prjanik"],
+        ["Mikä on venäläinen teehetken makea leivonnainen?","Prjanik"]
+      ]
+    },
+    {
+      id:"culture", name:"🏛️ Venäjän historia ja kulttuuri", level:30,
+      questions:[
+        ["Mikä oli Venäjän keisarikunnan viimeinen hallitsija?","Nikolai II"],
+        ["Minä vuonna Neuvostoliitto perustettiin?","1922"],
+        ["Minä vuonna Neuvostoliitto hajosi?","1991"],
+        ["Mikä on Moskovan historiallinen linnoitus?","Kreml"],
+        ["Kuka kirjoitti Sodan ja rauhan?","Leo Tolstoi"],
+        ["Kuka kirjoitti Rikos ja rangaistus?","Fjodor Dostojevski"],
+        ["Mikä on venäläisen kansantanssin tunnettu piirre?","Nopeat kyykyt ja potkut"],
+        ["Mikä on perinteinen venäläinen puinen nukke?","Maatuska"],
+        ["Mikä on Venäjän tunnettu balettiteatteri Moskovassa?","Bolšoi-teatteri"],
+        ["Mikä uskonto on historiallisesti ollut Venäjällä merkittävä?","Ortodoksinen kristinusko"],
+        ["Mikä oli Neuvostoliiton avaruusohjelman ensimmäinen satelliitti?","Sputnik 1"],
+        ["Kuka oli ensimmäinen ihminen avaruudessa?","Juri Gagarin"],
+        ["Minä vuonna Juri Gagarin lensi avaruuteen?","1961"],
+        ["Mikä oli Venäjän vallankumouksen vuosi?","1917"],
+        ["Mikä kaupunki oli Venäjän pääkaupunki ennen Moskovaa?","Pietari"],
+        ["Mikä on venäläisen kyrillisen kirjoituksen nimi?","Kyrilliset aakkoset"],
+        ["Mikä kuuluisa säveltäjä kirjoitti Joutsenlammen?","Pjotr Tšaikovski"],
+        ["Mikä on Venäjän kansallispäivän päivämäärä?","12. kesäkuuta"],
+        ["Mikä oli Neuvostoliiton virallinen ideologia?","Kommunismi"],
+        ["Mikä rakennus tunnetaan värikkäistä sipulikupoleistaan Moskovassa?","Vasilin kirkko"],
+        ["Mikä on Venäjän tunnettu klassinen kirjallisuuden laji?","Romaani"],
+        ["Mikä oli Neuvostoliiton pääkaupunki?","Moskova"],
+        ["Mikä kuuluisa museo sijaitsee Pietarissa?","Eremitaaši"],
+        ["Mikä on venäläinen perinteinen teeastia?","Samovaari"],
+        ["Mikä on Venäjän valtion käyttämä lippu?","Valkoinen, sininen ja punainen"]
+      ]
+    },
+    {
+      id:"world", name:"🌍 Venäjä maailmassa", level:40,
+      questions:[
+        ["Mihin kansainväliseen järjestöön Venäjä kuuluu?","YK"],
+        ["Mikä on Venäjän aikavyöhykkeiden määrä?","11"],
+        ["Minkä maan kanssa Venäjällä on pisin maaraja?","Kazakstan"],
+        ["Mikä valtameri sijaitsee Venäjän itäpuolella?","Tyynimeri"],
+        ["Mikä on Venäjän lippujen värien järjestys ylhäältä alas?","Valkoinen, sininen, punainen"],
+        ["Mikä urheilulaji on Venäjällä suosittu?","Jääkiekko"],
+        ["Missä kaupungissa järjestettiin vuoden 2018 jalkapallon MM-kisojen finaali?","Moskova"],
+        ["Mikä on Venäjän kansainvälinen maatunnus?","+7"],
+        ["Mikä maa sijaitsee Venäjän ja Puolan välissä Itämeren rannalla?","Liettua"],
+        ["Mikä on Venäjän naapurimaa pohjoisessa Euroopassa?","Suomi"],
+        ["Mikä on Venäjän naapurimaa etelässä?","Mongolia"],
+        ["Mikä meri erottaa Venäjää Alaskasta?","Beringinsalmi"],
+        ["Mihin maanosaan suurin osa Venäjän pinta-alasta kuuluu?","Aasiaan"],
+        ["Mikä on Venäjän virallinen pääkaupunki?","Moskova"],
+        ["Mikä maa sijaitsee Venäjän länsipuolella ja on sen rajanaapuri?","Viro"],
+        ["Mikä on Venäjän kansallinen valuutta?","Rupla"],
+        ["Mikä on Venäjän suurin vientituoteryhmä perinteisesti?","Energiatuotteet"],
+        ["Mikä maa sijaitsee Venäjän ja Norjan rajanaapurina?","Norja"],
+        ["Mikä on Venäjän lipun keskimmäinen väri?","Sininen"],
+        ["Mikä on Venäjän itäisin suuri kaupunki näistä?","Vladivostok"],
+        ["Mikä on Venäjän pohjoispuolella sijaitseva valtameri?","Jäämeri"],
+        ["Mikä kansainvälinen tapahtuma järjestettiin Sotšissa vuonna 2014?","Talviolympialaiset"],
+        ["Mikä on Venäjän virallinen kieli?","Venäjä"],
+        ["Mikä on Venäjän naapurimaa lännessä?","Latvia"],
+        ["Mikä on Venäjän suurin järvi?","Baikaljärvi"]
+      ]
+    }
+  ];
+
+  const storageKey = "russiaSeason1Progress";
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+  } catch(e) { saved = {}; }
+
+  let xp = Number(saved.xp) || 0;
+  let current = null;
+  let questions = [];
+  let questionIndex = 0;
+  let score = 0;
+  let answered = false;
+
+  const $ = id => document.getElementById(id);
+  const level = () => Math.min(50, Math.floor(xp / 100) + 1);
+
+  function save() {
+    localStorage.setItem(storageKey, JSON.stringify({xp}));
+  }
+
+  function addRussiaXP(amount) {
+    xp = Math.max(0, xp + amount);
+    xp = Math.min(xp, 5000);
+    save();
+    render();
+  }
+
+  // Tätä funktiota voi kutsua myöhemmin pelin omasta XP-järjestelmästä.
+  window.addRussiaXP = addRussiaXP;
+
+  function render() {
+    const lv = level();
+    $("rs-level").textContent = "Taso " + lv + " / 50";
+    $("rs-xp").textContent = xp + " XP";
+    $("rs-progress").value = xp % 100;
+    $("rs-next").textContent =
+      lv >= 50 ? "Season Pass valmis!" :
+      "Seuraava taso: " + (100 - xp % 100) + " XP";
+
+    $("rs-categories").innerHTML = "";
+    categories.forEach(cat => {
+      const unlocked = lv >= cat.level;
+      const div = document.createElement("div");
+      div.className = "rs-category";
+
+      const name = document.createElement("strong");
+      name.textContent = cat.name;
+      const info = document.createElement("p");
+      info.textContent = unlocked
+        ? "25 kysymystä – avattu!"
+        : "Lukittu – avautuu tasolla " + cat.level;
+
+      const button = document.createElement("button");
+      button.textContent = unlocked ? "Pelaa" : "🔒 Lukittu";
+      button.disabled = !unlocked;
+      button.addEventListener("click", () => startQuiz(cat.id));
+
+      div.append(name, info, button);
+      $("rs-categories").appendChild(div);
+    });
+
+    $("rs-total").textContent =
+      "Season 1 XP: " + xp + " | Taso: " + lv;
+  }
+
+  function startQuiz(id) {
+    current = categories.find(c => c.id === id);
+    if (!current || level() < current.level) return;
+
+    questions = [...current.questions]
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 10);
+
+    questionIndex = 0;
+    score = 0;
+    $("rs-quiz").hidden = false;
+    $("rs-title").textContent = current.name;
+    showQuestion();
+    $("rs-quiz").scrollIntoView({behavior:"smooth",block:"center"});
+  }
+
+  function showQuestion() {
+    answered = false;
+    const item = questions[questionIndex];
+    $("rs-counter").textContent =
+      "Kysymys " + (questionIndex + 1) + " / " + questions.length;
+    $("rs-question").textContent = item[0];
+    $("rs-feedback").textContent = "";
+    $("rs-next").hidden = true;
+    $("rs-answers").innerHTML = "";
+
+    const options = [item[1]];
+    const pool = current.questions.map(q => q[1])
+      .filter(a => a !== item[1]);
+
+    while (options.length < 4 && pool.length) {
+      const index = Math.floor(Math.random() * pool.length);
+      const option = pool.splice(index, 1)[0];
+      if (!options.includes(option)) options.push(option);
+    }
+
+    options.sort(() => Math.random() - 0.5);
+
+    options.forEach(option => {
+      const button = document.createElement("button");
+      button.className = "rs-answer";
+      button.textContent = option;
+      button.addEventListener("click", () => chooseAnswer(option, button));
+      $("rs-answers").appendChild(button);
+    });
+  }
+
+  function chooseAnswer(answer, button) {
+    if (answered) return;
+    answered = true;
+
+    const correct = questions[questionIndex][1];
+    const buttons = $("rs-answers").querySelectorAll("button");
+
+    buttons.forEach(b => {
+      b.disabled = true;
+      if (b.textContent === correct) {
+        b.style.background = "#75d69a";
+      }
+    });
+
+    if (answer === correct) {
+      score++;
+      $("rs-feedback").textContent = "✅ Oikein! +10 XP";
+      addRussiaXP(10);
+    } else {
+      button.style.background = "#ed8585";
+      $("rs-feedback").textContent = "❌ Väärin! Oikea vastaus: " + correct;
+    }
+
+    $("rs-next").hidden = false;
+    $("rs-next").textContent =
+      questionIndex === questions.length - 1
+        ? "Näytä tulos" : "Seuraava kysymys";
+  }
+
+  $("rs-next").addEventListener("click", () => {
+    questionIndex++;
+    if (questionIndex >= questions.length) {
+      $("rs-question").textContent =
+        "Visa valmis! Sait " + score + " / " + questions.length + " oikein.";
+      $("rs-counter").textContent = "🏆 Hienoa!";
+      $("rs-answers").innerHTML = "";
+      $("rs-feedback").textContent = "Ansaitsit " + (score * 10) + " XP.";
+      $("rs-next").hidden = true;
+    } else {
+      showQuestion();
+    }
+  });
+
+  $("rs-close").addEventListener("click", () => {
+    $("rs-quiz").hidden = true;
+  });
+
+  $("rs-demo-xp").addEventListener("click", () => {
+    addRussiaXP(100);
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
